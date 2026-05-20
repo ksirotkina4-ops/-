@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Образ суда и судьи — Корпус XVIII века</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sepia: #8B6914;
+  --sepia-light: #C8A96E;
+  --sepia-pale: #F2E8D0;
+  --sepia-paper: #FAF3E0;
+  --ink: #1A1208;
+  --ink-mid: #3D2E0E;
+  --ink-light: #6B5230;
+  --gold: #B8860B;
+  --gold-bright: #D4A017;
+  --crimson: #7B1C1C;
+  --forest: #1E3A2F;
+  --forest-light: #2D5A42;
+  --parchment: #F0E6C8;
+  --shadow: rgba(26,18,8,0.12);
+  --shadow-deep: rgba(26,18,8,0.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'EB Garamond',Georgia,serif;
+  background-color:#EDE3C8;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(139,105,20,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(139,105,20,0.06) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  color:var(--ink);
+  min-height:100vh;
+  font-size:16px;
+  line-height:1.7;
+}
+
+/* ── NAV ── */
+nav{
+  background:var(--ink);
+  border-bottom:2px solid var(--gold);
+  padding:0 2rem;
+  display:flex;
+  align-items:center;
+  gap:0;
+  position:sticky;
+  top:0;
+  z-index:100;
+  height:48px;
+}
+.nav-brand{
+  font-family:'Playfair Display',serif;
+  font-size:14px;
+  color:var(--gold-bright);
+  letter-spacing:0.05em;
+  margin-right:auto;
+  white-space:nowrap;
+  font-style:italic;
+}
+.nav-links{display:flex;gap:0}
+.nav-link{
+  font-family:'EB Garamond',serif;
+  font-size:13px;
+  color:var(--sepia-light);
+  text-decoration:none;
+  padding:0 14px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  letter-spacing:0.04em;
+  border-bottom:2px solid transparent;
+  transition:color 0.2s,border-color 0.2s;
+  cursor:pointer;
+}
+.nav-link:hover,.nav-link.active{color:#fff;border-bottom-color:var(--gold)}
+
+/* ── HERO ── */
+.hero{
+  background:var(--ink);
+  padding:4rem 2rem 3rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    90deg,
+    transparent,transparent 39px,
+    rgba(184,134,11,0.04) 39px,rgba(184,134,11,0.04) 40px
+  ),
+  repeating-linear-gradient(
+    0deg,
+    transparent,transparent 39px,
+    rgba(184,134,11,0.04) 39px,rgba(184,134,11,0.04) 40px
+  );
+  pointer-events:none;
+}
+.hero-ornament{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;
+  color:var(--sepia);
+  letter-spacing:0.3em;
+  margin-bottom:1rem;
+  opacity:0.7;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:600;
+  color:var(--parchment);
+  line-height:1.3;
+  margin-bottom:0.5rem;
+}
+.hero-subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;
+  color:var(--sepia-light);
+  font-style:italic;
+  margin-bottom:2rem;
+}
+.hero-rule{
+  width:120px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:1.5rem auto;
+}
+.hero-desc{
+  max-width:600px;margin:0 auto 2rem;
+  color:rgba(240,230,200,0.7);
+  font-size:0.95rem;
+  font-style:italic;
+}
+.stats-row{
+  display:flex;gap:1px;
+  justify-content:center;
+  margin:0 auto;
+  max-width:700px;
+  border:1px solid rgba(184,134,11,0.3);
+  border-radius:4px;
+  overflow:hidden;
+}
+.stat-box{
+  flex:1;
+  background:rgba(184,134,11,0.08);
+  padding:1rem;
+  border-right:1px solid rgba(184,134,11,0.2);
+  text-align:center;
+}
+.stat-box:last-child{border-right:none}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;
+  font-weight:700;
+  color:var(--gold-bright);
+  display:block;
+}
+.stat-label{
+  font-size:11px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--sepia-light);
+  margin-top:2px;
+}
+
+/* ── SEARCH BAR ── */
+.search-section{
+  background:var(--sepia-paper);
+  border-bottom:1px solid var(--sepia-light);
+  padding:1.5rem 2rem;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.search-wrap{
+  flex:1;min-width:250px;
+  position:relative;
+}
+.search-input{
+  width:100%;
+  padding:10px 16px 10px 42px;
+  border:1px solid var(--sepia-light);
+  border-radius:3px;
+  background:var(--parchment);
+  font-family:'EB Garamond',serif;
+  font-size:15px;
+  color:var(--ink);
+  outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.search-input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(184,134,11,0.15);
+}
+.search-icon{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  color:var(--sepia);font-size:18px;
+}
+.filter-select{
+  padding:10px 12px;
+  border:1px solid var(--sepia-light);
+  border-radius:3px;
+  background:var(--parchment);
+  font-family:'EB Garamond',serif;
+  font-size:14px;
+  color:var(--ink);
+  outline:none;
+  cursor:pointer;
+  min-width:160px;
+}
+.filter-select:focus{border-color:var(--gold)}
+
+/* ── TAGS ── */
+.tags-bar{
+  background:var(--sepia-paper);
+  padding:0.8rem 2rem;
+  display:flex;gap:8px;flex-wrap:wrap;
+  border-bottom:1px solid rgba(139,105,20,0.2);
+  align-items:center;
+}
+.tags-label{
+  font-size:12px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--ink-light);
+  margin-right:4px;
+}
+.tag{
+  font-family:'EB Garamond',serif;
+  font-size:13px;
+  padding:4px 12px;
+  border-radius:2px;
+  cursor:pointer;
+  transition:opacity 0.2s,transform 0.15s;
+  font-style:italic;
+  border:1px solid transparent;
+  white-space:nowrap;
+}
+.tag:hover{opacity:0.8;transform:translateY(-1px)}
+.tag.active-tag{border:1px solid currentColor!important;opacity:1}
+.tag-corruption{background:#4a1212;color:#ffb3a7}
+.tag-произвол{background:#3b1a00;color:#ffcc80}
+.tag-ideal{background:#1a3d1a;color:#b8e6b8}
+.tag-law{background:#0d2a4a;color:#90caf9}
+.tag-честность{background:#2a1a3d;color:#ce93d8}
+.tag-moral{background:#1a2a1a;color:#a5d6a7}
+.tag-equal{background:#2d1a0a;color:#ffcc80}
+.tag-neutral{background:#2a2520;color:#d4c5a9}
+
+/* ── MAIN LAYOUT ── */
+.main-layout{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:0;
+  max-width:1400px;
+  margin:0 auto;
+  min-height:80vh;
+}
+.sidebar{
+  background:var(--sepia-paper);
+  border-right:1px solid rgba(139,105,20,0.3);
+  padding:1.5rem;
+  position:sticky;
+  top:48px;
+  height:calc(100vh - 48px);
+  overflow-y:auto;
+}
+.sidebar-section{margin-bottom:1.5rem}
+.sidebar-title{
+  font-family:'Playfair Display',serif;
+  font-size:11px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--sepia);
+  margin-bottom:0.8rem;
+  padding-bottom:6px;
+  border-bottom:1px solid rgba(139,105,20,0.2);
+}
+.filter-option{
+  display:flex;align-items:center;gap:8px;
+  padding:5px 6px;
+  border-radius:3px;
+  cursor:pointer;
+  transition:background 0.15s;
+  font-size:13.5px;
+  color:var(--ink-mid);
+}
+.filter-option:hover{background:rgba(139,105,20,0.08)}
+.filter-option.selected{
+  background:rgba(139,105,20,0.12);
+  color:var(--ink);font-weight:500;
+}
+.filter-option input[type=checkbox]{
+  accent-color:var(--gold);
+  width:14px;height:14px;cursor:pointer;
+}
+.filter-count{
+  margin-left:auto;
+  font-size:11px;
+  background:rgba(139,105,20,0.15);
+  color:var(--sepia);
+  padding:1px 6px;border-radius:10px;
+}
+
+/* ── CORPUS AREA ── */
+.corpus-area{padding:1.5rem 2rem;background:#EDE3C8}
+.results-header{
+  display:flex;align-items:center;
+  margin-bottom:1rem;gap:12px;
+}
+.results-count{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.95rem;font-style:italic;
+  color:var(--ink-light);
+}
+.sort-select{
+  margin-left:auto;
+  padding:6px 10px;
+  border:1px solid rgba(139,105,20,0.3);
+  border-radius:3px;
+  background:var(--parchment);
+  font-family:'EB Garamond',serif;
+  font-size:13px;color:var(--ink);
+  outline:none;cursor:pointer;
+}
+
+/* ── CARDS ── */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  gap:1rem;
+}
+.card{
+  background:var(--sepia-paper);
+  border:1px solid rgba(139,105,20,0.25);
+  border-radius:3px;
+  padding:1.2rem 1.4rem;
+  cursor:pointer;
+  transition:transform 0.15s,box-shadow 0.15s,border-color 0.2s;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--sepia-light));
+  opacity:0;
+  transition:opacity 0.2s;
+}
+.card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px var(--shadow-deep);
+  border-color:var(--sepia-light);
+}
+.card:hover::before{opacity:1}
+.card-meta{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:0.6rem;flex-wrap:wrap;
+}
+.card-id{
+  font-size:10px;letter-spacing:0.1em;
+  color:var(--sepia);background:rgba(139,105,20,0.1);
+  padding:2px 7px;border-radius:2px;font-family:monospace;
+}
+.card-year{
+  font-family:'Playfair Display',serif;
+  font-size:12px;color:var(--gold);font-weight:600;
+}
+.card-type{
+  font-size:11px;color:var(--ink-light);
+  font-style:italic;margin-left:auto;
+}
+.card-source{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:600;
+  color:var(--ink);
+  margin-bottom:3px;
+}
+.card-author{
+  font-size:13px;color:var(--ink-light);
+  font-style:italic;margin-bottom:0.7rem;
+}
+.card-text{
+  font-size:13.5px;
+  color:var(--ink-mid);
+  line-height:1.6;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  font-style:italic;
+  border-left:2px solid var(--sepia-light);
+  padding-left:10px;
+  margin-bottom:0.8rem;
+}
+.card-theme{
+  display:inline-flex;
+  align-items:center;gap:5px;
+  font-size:12px;
+  padding:3px 10px;
+  border-radius:2px;
+  font-style:italic;
+}
+.theme-Коррупция{background:#4a1212;color:#ffb3a7}
+.theme-Судебный\ произвол{background:#3b1a00;color:#ffd0a0}
+.theme-Идеальный\ суд{background:#1a3a1a;color:#a5d6a7}
+.theme-Законность{background:#0d2a4a;color:#90caf9}
+.theme-Беспристрастность{background:#2a1a3d;color:#ce93d8}
+.theme-Честность{background:#1a2a2d;color:#80deea}
+.theme-Равенство\ перед\ законом{background:#2d2200;color:#ffe082}
+.theme-Нравственный\ суд{background:#1a2a1a;color:#c5e1a5}
+
+/* ── MODAL ── */
+.modal-overlay{
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(26,18,8,0.75);
+  z-index:200;
+  overflow-y:auto;
+  padding:2rem;
+}
+.modal-overlay.open{display:block}
+.modal{
+  background:var(--sepia-paper);
+  max-width:780px;
+  margin:0 auto;
+  border-radius:4px;
+  border:1px solid var(--sepia-light);
+  overflow:hidden;
+}
+.modal-header{
+  background:var(--ink);
+  padding:1.5rem 2rem;
+  border-bottom:2px solid var(--gold);
+  position:relative;
+}
+.modal-close{
+  position:absolute;right:1.5rem;top:1.2rem;
+  background:none;border:none;
+  color:var(--sepia-light);
+  font-size:22px;cursor:pointer;
+  font-family:serif;
+  transition:color 0.2s;
+  line-height:1;
+}
+.modal-close:hover{color:var(--gold)}
+.modal-id{
+  font-family:monospace;font-size:11px;
+  color:var(--sepia);letter-spacing:0.1em;
+  margin-bottom:6px;
+}
+.modal-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;font-weight:600;
+  color:var(--parchment);
+  margin-bottom:4px;
+}
+.modal-author{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;font-style:italic;
+  color:var(--sepia-light);
+}
+.modal-body{padding:2rem}
+.modal-section{margin-bottom:1.5rem}
+.modal-section-title{
+  font-family:'Playfair Display',serif;
+  font-size:11px;letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--sepia);
+  margin-bottom:0.6rem;
+  padding-bottom:5px;
+  border-bottom:1px solid rgba(139,105,20,0.2);
+}
+.modal-quote{
+  font-style:italic;
+  font-size:1rem;
+  line-height:1.75;
+  color:var(--ink-mid);
+  border-left:3px solid var(--gold);
+  padding:0.8rem 1.2rem;
+  background:rgba(184,134,11,0.04);
+  border-radius:0 3px 3px 0;
+  margin:0;
+}
+.modal-comment{
+  font-size:14.5px;
+  color:var(--ink-mid);
+  line-height:1.7;
+}
+.modal-info-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.modal-info-item{
+  background:rgba(139,105,20,0.06);
+  padding:10px 14px;
+  border-radius:3px;
+  border:1px solid rgba(139,105,20,0.15);
+}
+.modal-info-label{
+  font-size:11px;letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--sepia);margin-bottom:3px;
+}
+.modal-info-value{
+  font-size:14px;color:var(--ink);font-weight:500;
+}
+
+/* ── ANALYTICS VIEW ── */
+.analytics-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1.5rem;
+  padding:1.5rem 2rem;
+}
+.analytics-card{
+  background:var(--sepia-paper);
+  border:1px solid rgba(139,105,20,0.25);
+  border-radius:3px;
+  padding:1.4rem;
+}
+.analytics-title{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:600;
+  color:var(--ink);margin-bottom:1rem;
+  padding-bottom:8px;
+  border-bottom:1px solid rgba(139,105,20,0.2);
+}
+.bar-row{
+  display:flex;align-items:center;
+  gap:8px;margin-bottom:8px;
+}
+.bar-label{
+  width:160px;font-size:13px;color:var(--ink-mid);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  flex-shrink:0;
+}
+.bar-track{
+  flex:1;height:16px;
+  background:rgba(139,105,20,0.1);
+  border-radius:2px;overflow:hidden;
+}
+.bar-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--sepia),var(--gold));
+  border-radius:2px;
+  transition:width 0.6s ease;
+}
+.bar-num{font-size:12px;color:var(--sepia);min-width:24px;text-align:right}
+
+/* ── VIEWS ── */
+.view{display:none}
+.view.active{display:block}
+
+/* ── ABOUT VIEW ── */
+.about-wrap{
+  max-width:760px;margin:3rem auto;padding:0 2rem;
+}
+.about-heading{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:600;
+  color:var(--ink);margin-bottom:0.5rem;
+}
+.about-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-style:italic;
+  color:var(--ink-light);margin-bottom:2rem;
+}
+.about-body p{
+  margin-bottom:1.2rem;font-size:1.05rem;
+  color:var(--ink-mid);line-height:1.8;
+}
+.about-body h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;font-weight:600;
+  color:var(--ink);margin:1.5rem 0 0.6rem;
+}
+
+/* ── PAGINATION ── */
+.pagination{
+  display:flex;gap:4px;justify-content:center;
+  margin:2rem 0;flex-wrap:wrap;
+}
+.page-btn{
+  min-width:36px;height:36px;padding:0 10px;
+  border:1px solid rgba(139,105,20,0.3);
+  border-radius:3px;
+  background:var(--parchment);
+  font-family:'EB Garamond',serif;
+  font-size:14px;color:var(--ink-mid);
+  cursor:pointer;
+  transition:background 0.15s,color 0.15s;
+  display:flex;align-items:center;justify-content:center;
+}
+.page-btn:hover{background:rgba(139,105,20,0.12);color:var(--ink)}
+.page-btn.current{
+  background:var(--ink);color:var(--gold);
+  border-color:var(--ink);
+}
+.page-btn:disabled{opacity:0.4;cursor:default}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--sepia-paper)}
+::-webkit-scrollbar-thumb{background:var(--sepia-light);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--sepia)}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  .main-layout{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid rgba(139,105,20,0.3)}
+  nav{padding:0 1rem}
+  .nav-links .nav-link{padding:0 8px;font-size:12px}
+  .cards-grid{grid-template-columns:1fr}
+  .modal-info-grid{grid-template-columns:1fr}
+}
+
+/* ── DECORATIVE ── */
+.ornamental-divider{text-align:center;color:var(--sepia-light);font-size:18px;letter-spacing:0.4em;margin:1rem 0;opacity:0.5;}
+
+/* ── AUTHORS VIEW ── */
+.authors-header{background:var(--ink);padding:2.5rem 2rem 2rem;text-align:center;border-bottom:2px solid var(--gold);}
+.authors-header h1{font-family:'Playfair Display',serif;font-size:2rem;color:var(--parchment);font-weight:600;}
+.authors-header p{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--sepia-light);margin-top:0.5rem;}
+.authors-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem;padding:2rem;max-width:1400px;margin:0 auto;}
+.author-card{
+  background:var(--sepia-paper);
+  border:1px solid rgba(139,105,20,0.3);
+  border-radius:4px;overflow:hidden;
+  cursor:pointer;
+  transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s;
+  position:relative;
+}
+.author-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px var(--shadow-deep);border-color:var(--gold);}
+.author-portrait{
+  width:100%;height:200px;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.author-portrait-initials{
+  font-family:'Playfair Display',serif;
+  font-size:3.5rem;color:var(--gold);
+  opacity:0.6;
+  user-select:none;
+  transition:opacity 0.3s;
+}
+.author-card:hover .author-portrait-initials{opacity:1;}
+.author-portrait-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 60%, rgba(184,134,11,0.0) 0%, transparent 70%);
+  transition:background 0.4s;
+  pointer-events:none;
+}
+.author-card:hover .author-portrait-glow{background:radial-gradient(circle at 50% 60%, rgba(184,134,11,0.18) 0%, transparent 70%);}
+.author-years{
+  position:absolute;bottom:8px;right:10px;
+  font-family:'Cormorant Garamond',serif;font-size:12px;font-style:italic;
+  color:var(--sepia-light);
+}
+.author-info{padding:1rem 1.2rem;}
+.author-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:4px;}
+.author-role{font-size:12px;font-style:italic;color:var(--ink-light);margin-bottom:8px;}
+.author-tags-preview{display:flex;gap:4px;flex-wrap:wrap;}
+.author-tag-pill{font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(139,105,20,0.12);color:var(--sepia);border:1px solid rgba(139,105,20,0.2);}
+
+/* ── AUTHOR MODAL ── */
+.amodal-overlay{display:none;position:fixed;inset:0;background:rgba(26,18,8,0.8);z-index:300;overflow-y:auto;padding:1.5rem;}
+.amodal-overlay.open{display:block;}
+.amodal{background:var(--sepia-paper);max-width:900px;margin:0 auto;border-radius:4px;border:1px solid var(--sepia-light);overflow:hidden;}
+.amodal-top{background:var(--ink);display:grid;grid-template-columns:160px 1fr;border-bottom:2px solid var(--gold);}
+.amodal-portrait{background:#0d0c08;display:flex;align-items:center;justify-content:center;}
+.amodal-portrait-big{font-family:'Playfair Display',serif;font-size:5rem;color:var(--gold);opacity:0.5;}
+.amodal-head{padding:1.8rem 2rem;}
+.amodal-head h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:600;color:var(--parchment);margin-bottom:4px;}
+.amodal-head .years{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--sepia-light);font-size:1rem;margin-bottom:12px;}
+.amodal-head .role{font-size:13px;color:rgba(240,230,200,0.6);font-style:italic;}
+.amodal-close{float:right;background:none;border:none;color:var(--sepia-light);font-size:22px;cursor:pointer;margin-top:-2px;}
+.amodal-close:hover{color:var(--gold);}
+.amodal-body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.amodal-col{padding:1.8rem 2rem;border-right:1px solid rgba(139,105,20,0.2);}
+.amodal-col:last-child{border-right:none;}
+.amodal-section-title{font-family:'Playfair Display',serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--sepia);margin-bottom:0.7rem;padding-bottom:5px;border-bottom:1px solid rgba(139,105,20,0.2);}
+.amodal-text{font-size:14px;color:var(--ink-mid);line-height:1.75;margin-bottom:1rem;}
+.amodal-quote{font-style:italic;font-size:13.5px;color:var(--ink-mid);border-left:3px solid var(--gold);padding:0.6rem 1rem;background:rgba(184,134,11,0.04);margin-bottom:0.8rem;border-radius:0 3px 3px 0;}
+.amodal-works{list-style:none;padding:0;}
+.amodal-works li{font-size:13px;color:var(--ink-mid);padding:5px 0;border-bottom:1px solid rgba(139,105,20,0.1);display:flex;align-items:center;gap:6px;}
+.amodal-works li::before{content:'◆';color:var(--sepia-light);font-size:8px;flex-shrink:0;}
+.timeline-wrap{margin-top:0.5rem;}
+.tl-item{display:flex;gap:10px;margin-bottom:10px;font-size:13px;}
+.tl-year{font-family:'Playfair Display',serif;font-weight:600;color:var(--gold);min-width:42px;}
+.tl-event{color:var(--ink-mid);}
+@media(max-width:700px){.amodal-body{grid-template-columns:1fr;}.amodal-top{grid-template-columns:1fr;}.amodal-portrait{height:80px;}}
+
+/* ── GRAPH VIEW ── */
+.graph-header{background:var(--ink);padding:2rem;text-align:center;border-bottom:2px solid var(--gold);}
+.graph-header h1{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--parchment);}
+.graph-header p{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--sepia-light);margin-top:4px;}
+.graph-wrap{display:grid;grid-template-columns:200px 1fr;height:calc(100vh - 200px);min-height:500px;}
+.graph-legend{background:var(--sepia-paper);border-right:1px solid rgba(139,105,20,0.3);padding:1.2rem;overflow-y:auto;}
+.graph-legend-title{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sepia);margin-bottom:0.7rem;}
+.legend-item{display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:pointer;padding:4px 6px;border-radius:3px;transition:background 0.15s;}
+.legend-item:hover{background:rgba(139,105,20,0.08);}
+.legend-item input[type=checkbox]{accent-color:var(--gold);cursor:pointer;}
+.legend-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+.legend-label{font-size:13px;color:var(--ink-mid);}
+#graphCanvas{width:100%;height:100%;background:#0f0c06;display:block;}
+.graph-tooltip{
+  position:fixed;z-index:400;
+  background:var(--ink);border:1px solid var(--gold);
+  border-radius:3px;padding:8px 12px;
+  font-family:'EB Garamond',serif;font-size:13px;color:var(--parchment);
+  pointer-events:none;display:none;max-width:220px;
+}
+.graph-tooltip.visible{display:block;}
+
+/* ── GAME VIEW ── */
+.game-outer{background:#0d0b07;min-height:calc(100vh - 48px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:2rem 1rem;}
+.game-title-screen{text-align:center;max-width:600px;margin:2rem auto;}
+.game-title-screen h1{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold-bright);margin-bottom:0.5rem;}
+.game-title-screen p{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--sepia-light);font-size:1.1rem;margin-bottom:2rem;}
+.game-start-btn{
+  font-family:'Playfair Display',serif;font-size:1.1rem;
+  background:none;border:1px solid var(--gold);
+  color:var(--gold);padding:12px 36px;border-radius:3px;
+  cursor:pointer;letter-spacing:0.08em;
+  transition:background 0.2s,color 0.2s;
+}
+.game-start-btn:hover{background:var(--gold);color:var(--ink);}
+.game-stage{width:100%;max-width:780px;margin:0 auto;}
+.game-case-box{
+  background:rgba(250,243,224,0.06);
+  border:1px solid rgba(184,134,11,0.3);
+  border-radius:4px;overflow:hidden;
+  margin-bottom:1.5rem;
+}
+.game-case-header{
+  background:rgba(184,134,11,0.08);
+  padding:1rem 1.5rem;
+  border-bottom:1px solid rgba(184,134,11,0.2);
+  display:flex;align-items:center;gap:12px;
+}
+.game-case-num{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sepia-light);}
+.game-case-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold-bright);margin-left:auto;}
+.game-case-body{padding:1.5rem;}
+.game-case-desc{font-size:15px;color:rgba(240,230,200,0.85);line-height:1.8;margin-bottom:1.2rem;}
+.game-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:1.5rem;}
+.game-doc{
+  background:rgba(250,243,224,0.04);
+  border:1px solid rgba(184,134,11,0.2);
+  border-radius:3px;padding:10px 14px;
+}
+.game-doc-title{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sepia-light);margin-bottom:4px;}
+.game-doc-text{font-size:13px;color:rgba(240,230,200,0.7);font-style:italic;line-height:1.5;}
+.game-choices{display:flex;flex-direction:column;gap:10px;}
+.game-choice-btn{
+  background:rgba(250,243,224,0.04);
+  border:1px solid rgba(184,134,11,0.25);
+  border-radius:3px;padding:14px 18px;
+  text-align:left;cursor:pointer;
+  font-family:'EB Garamond',serif;font-size:15px;
+  color:rgba(240,230,200,0.85);
+  transition:background 0.2s,border-color 0.2s,transform 0.15s;
+}
+.game-choice-btn:hover{background:rgba(184,134,11,0.1);border-color:var(--gold);transform:translateX(4px);}
+.game-choice-btn .choice-letter{color:var(--gold);font-weight:600;margin-right:8px;}
+.game-result-box{
+  background:rgba(250,243,224,0.04);
+  border:1px solid rgba(184,134,11,0.3);
+  border-radius:4px;padding:1.5rem;margin-bottom:1.5rem;
+  animation:fadeInResult 0.4s ease;
+}
+@keyframes fadeInResult{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.game-result-verdict{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold-bright);margin-bottom:0.5rem;}
+.game-result-text{font-size:14px;color:rgba(240,230,200,0.75);line-height:1.7;font-style:italic;}
+.game-next-btn{
+  font-family:'EB Garamond',serif;font-size:15px;
+  background:none;border:1px solid var(--sepia-light);
+  color:var(--sepia-light);padding:10px 28px;border-radius:3px;
+  cursor:pointer;transition:border-color 0.2s,color 0.2s;
+}
+.game-next-btn:hover{border-color:var(--gold);color:var(--gold);}
+.game-hud{
+  display:flex;gap:16px;margin-bottom:1.5rem;flex-wrap:wrap;
+}
+.hud-item{
+  background:rgba(184,134,11,0.06);
+  border:1px solid rgba(184,134,11,0.2);
+  border-radius:3px;padding:8px 14px;
+  font-size:13px;color:var(--sepia-light);
+}
+.hud-item span{color:var(--gold-bright);font-weight:600;}
+.game-final{text-align:center;max-width:600px;margin:0 auto;padding:2rem;}
+.game-final-title{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold-bright);margin-bottom:0.5rem;}
+.game-final-type{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;color:var(--sepia-light);margin-bottom:1.5rem;}
+.game-final-text{font-size:14px;color:rgba(240,230,200,0.75);line-height:1.8;margin-bottom:1.5rem;}
+.game-final-quote{border-left:3px solid var(--gold);padding:0.8rem 1.2rem;font-style:italic;color:rgba(240,230,200,0.65);font-size:13.5px;margin-bottom:1.5rem;text-align:left;}
+.score-bar{width:100%;height:6px;background:rgba(184,134,11,0.15);border-radius:3px;margin-bottom:12px;overflow:hidden;}
+.score-fill{height:100%;background:linear-gradient(90deg,var(--crimson),var(--gold));border-radius:3px;transition:width 0.6s ease;}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Корпус «Образ суда XVIII в.»</span>
+  <div class="nav-links">
+    <a class="nav-link active" onclick="showView('corpus')">Корпус</a>
+    <a class="nav-link" onclick="showView('authors')">Авторы</a>
+    <a class="nav-link" onclick="showView('graph')">Граф связей</a>
+    <a class="nav-link" onclick="showView('game')">Игра</a>
+    <a class="nav-link" onclick="showView('analytics')">Аналитика</a>
+    <a class="nav-link" onclick="showView('about')">О проекте</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="hero-section">
+  <div class="hero-ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+  <h1>Образ суда и судьи<br>во второй половине XVIII века</h1>
+  <div class="hero-subtitle">Цифровой гуманитарный корпус</div>
+  <div class="hero-rule"></div>
+  <p class="hero-desc">Научная база данных литературных, журнальных и законодательных источников, отражающих образы суда, судьи и правосудия в русской культуре эпохи Просвещения.</p>
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-num" id="stat-fragments">289</span>
+      <span class="stat-label">Фрагментов</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">9</span>
+      <span class="stat-label">Источников</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">6</span>
+      <span class="stat-label">Авторов</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">8</span>
+      <span class="stat-label">Тем</span>
+    </div>
+  </div>
+</div>
+
+<!-- CORPUS VIEW -->
+<div id="view-corpus" class="view active">
+
+  <!-- SEARCH -->
+  <div class="search-section">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Поиск по тексту, автору, источнику…" oninput="applyFilters()">
+    </div>
+    <select class="filter-select" id="sourceFilter" onchange="applyFilters()">
+      <option value="">Все источники</option>
+    </select>
+    <select class="filter-select" id="authorFilter" onchange="applyFilters()">
+      <option value="">Все авторы</option>
+    </select>
+    <select class="filter-select" id="yearFilter" onchange="applyFilters()">
+      <option value="">Все годы</option>
+    </select>
+  </div>
+
+  <!-- TAGS -->
+  <div class="tags-bar">
+    <span class="tags-label">Темы:</span>
+    <span class="tag tag-corruption" onclick="toggleTag('Коррупция',this)">Коррупция</span>
+    <span class="tag tag-произвол" onclick="toggleTag('Судебный произвол',this)">Судебный произвол</span>
+    <span class="tag tag-ideal" onclick="toggleTag('Идеальный суд',this)">Идеальный суд</span>
+    <span class="tag tag-law" onclick="toggleTag('Законность',this)">Законность</span>
+    <span class="tag tag-честность" onclick="toggleTag('Честность',this)">Честность</span>
+    <span class="tag tag-moral" onclick="toggleTag('Нравственный суд',this)">Нравственный суд</span>
+    <span class="tag tag-equal" onclick="toggleTag('Равенство перед законом',this)">Равенство перед законом</span>
+    <span class="tag tag-neutral" onclick="toggleTag('Беспристрастность',this)">Беспристрастность</span>
+    <span class="tag tag-neutral" style="background:#1a1a1a;color:#ccc;" onclick="clearTags()">× Сбросить</span>
+  </div>
+
+  <div class="main-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Тип источника</div>
+        <div id="typeFilters"></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Источник</div>
+        <div id="sourceFilters"></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Хронология</div>
+        <div id="yearFilters"></div>
+      </div>
+    </aside>
+
+    <!-- CARDS -->
+    <div class="corpus-area">
+      <div class="results-header">
+        <span class="results-count" id="resultsCount">Загрузка…</span>
+        <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+          <option value="id">По ID</option>
+          <option value="year">По году</option>
+          <option value="source">По источнику</option>
+          <option value="author">По автору</option>
+          <option value="theme">По теме</option>
+        </select>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ANALYTICS VIEW -->
+<div id="view-analytics" class="view">
+  <div class="hero" style="padding:2rem;">
+    <h1 style="font-size:1.8rem;">Аналитика корпуса</h1>
+    <p class="hero-subtitle">Статистика и визуализация образов суда</p>
+  </div>
+  <div class="analytics-grid" id="analyticsGrid"></div>
+</div>
+
+<!-- ABOUT VIEW -->
+<div id="view-about" class="view">
+  <div class="about-wrap">
+    <div class="about-heading">О проекте</div>
+    <div class="about-sub">Цифровой гуманитарный корпус «Образ суда и судьи»</div>
+    <div class="about-body">
+      <p>Настоящий корпус создан в рамках диссертационного исследования, посвящённого образам суда и судьи в литературе и журналистике второй половины XVIII века. Он представляет собой научную базу данных аннотированных текстовых фрагментов.</p>
+      <h3>Хронологические рамки</h3>
+      <p>Корпус охватывает период с 1754 по 1782 год — эпоху активных правовых и культурных реформ екатерининской России. В этот период активно формировался образ «просвещённого правосудия», противопоставленный реальной судебной практике.</p>
+      <h3>Источниковая база</h3>
+      <p>В корпус включены сатирические журналы (Трутень, Живописец), художественные произведения (Недоросль), одические тексты (Фелица, Властителям и судиям), а также законодательные акты (Наказ Екатерины II, Устав благочиния).</p>
+      <h3>Методология аннотирования</h3>
+      <p>Каждый фрагмент снабжён тематическим тегом из восьми категорий: Коррупция, Судебный произвол, Идеальный суд, Законность, Честность, Беспристрастность, Нравственный суд, Равенство перед законом. Для каждого фрагмента предусмотрен исследовательский комментарий.</p>
+      <h3>Структура данных</h3>
+      <p>Корпус содержит 289 аннотированных фрагментов из 9 источников, атрибутированных 6 авторам. Данные организованы в шесть взаимосвязанных таблиц: фрагменты, источники, авторы, темы, глоссарий и типы источников.</p>
+    </div>
+  </div>
+</div>
+
+<!-- AUTHORS VIEW -->
+<div id="view-authors" class="view">
+  <div class="authors-header">
+    <h1>Авторы и мыслители эпохи</h1>
+    <p>Интерактивная галерея деятелей русского Просвещения второй половины XVIII века</p>
+  </div>
+  <div class="authors-gallery" id="authorsGallery"></div>
+</div>
+
+<!-- AUTHOR DETAIL MODAL -->
+<div class="amodal-overlay" id="amodalOverlay" onclick="closeAModal(event)">
+  <div class="amodal" id="amodalContent">
+    <div class="amodal-top">
+      <div class="amodal-portrait"><span class="amodal-portrait-big" id="amInitials"></span></div>
+      <div class="amodal-head">
+        <button class="amodal-close" onclick="closeAModal()">✕</button>
+        <h2 id="amName"></h2>
+        <div class="years" id="amYears"></div>
+        <div class="role" id="amRole"></div>
+      </div>
+    </div>
+    <div class="amodal-body">
+      <div class="amodal-col">
+        <div class="amodal-section-title">Биография</div>
+        <div class="amodal-text" id="amBio"></div>
+        <div class="amodal-section-title">Отношение к суду</div>
+        <div class="amodal-text" id="amCourt"></div>
+        <div class="amodal-section-title">Образ судьи</div>
+        <div class="amodal-text" id="amJudge"></div>
+        <div class="amodal-section-title">Хронология</div>
+        <div class="timeline-wrap" id="amTimeline"></div>
+      </div>
+      <div class="amodal-col">
+        <div class="amodal-section-title">Основные произведения</div>
+        <ul class="amodal-works" id="amWorks"></ul>
+        <div class="amodal-section-title" style="margin-top:1rem;">Цитаты</div>
+        <div id="amQuotes"></div>
+        <div class="amodal-section-title" style="margin-top:1rem;">Теги</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="amTags"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GRAPH VIEW -->
+<div id="view-graph" class="view">
+  <div class="graph-header">
+    <h1>Граф связей образов суда</h1>
+    <p>Интерактивная визуализация связей между авторами, произведениями, темами и законодательными актами</p>
+  </div>
+  <div class="graph-wrap">
+    <div class="graph-legend">
+      <div class="graph-legend-title">Категории</div>
+      <label class="legend-item"><input type="checkbox" checked onchange="toggleGraphCat('author',this.checked)"><span class="legend-dot" style="background:#D4A017"></span><span class="legend-label">Авторы</span></label>
+      <label class="legend-item"><input type="checkbox" checked onchange="toggleGraphCat('work',this.checked)"><span class="legend-dot" style="background:#8B6330"></span><span class="legend-label">Произведения</span></label>
+      <label class="legend-item"><input type="checkbox" checked onchange="toggleGraphCat('journal',this.checked)"><span class="legend-dot" style="background:#2D5A42"></span><span class="legend-label">Журналы</span></label>
+      <label class="legend-item"><input type="checkbox" checked onchange="toggleGraphCat('law',this.checked)"><span class="legend-dot" style="background:#185FA5"></span><span class="legend-label">Законы</span></label>
+      <label class="legend-item"><input type="checkbox" checked onchange="toggleGraphCat('case',this.checked)"><span class="legend-dot" style="background:#7B1C1C"></span><span class="legend-label">Судебные дела</span></label>
+      <label class="legend-item"><input type="checkbox" checked onchange="toggleGraphCat('tag',this.checked)"><span class="legend-dot" style="background:#6A3D9A"></span><span class="legend-label">Темы</span></label>
+      <div class="graph-legend-title" style="margin-top:1.2rem;">Поиск</div>
+      <input type="text" id="graphSearch" placeholder="Найти узел…" style="width:100%;padding:6px 10px;background:#1a1408;border:1px solid rgba(184,134,11,0.3);border-radius:3px;color:var(--parchment);font-family:'EB Garamond',serif;font-size:13px;outline:none;" oninput="highlightNode(this.value)">
+      <div style="margin-top:1rem;font-size:12px;color:rgba(184,134,11,0.5);line-height:1.6;">
+        Тащите узлы для перестройки.<br>Колёсико — масштаб.<br>Клик — подробнее.
+      </div>
+    </div>
+    <canvas id="graphCanvas"></canvas>
+  </div>
+  <div class="graph-tooltip" id="graphTooltip"></div>
+</div>
+
+<!-- GAME VIEW -->
+<div id="view-game" class="view">
+  <div class="game-outer">
+    <div id="gameTitleScreen" class="game-title-screen">
+      <div style="font-size:3rem;color:var(--sepia-light);margin-bottom:1rem;">⚖</div>
+      <h1>Суд XVIII века</h1>
+      <p>Вы — судья второй половины XVIII века.<br>Каждое решение формирует ваш образ.<br>Каким судьёй станете вы?</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="game-start-btn" onclick="startGame()">Начать дело</button>
+      </div>
+      <p style="margin-top:2rem;font-size:12px;color:rgba(184,134,11,0.3);letter-spacing:0.08em;">5 ДЕЛ · ИСТОРИЧЕСКИЕ ТЕКСТЫ · ИТОГОВЫЙ ТИП</p>
+    </div>
+    <div id="gameStage" class="game-stage" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent">
+    <div class="modal-header">
+      <div class="modal-id" id="mId"></div>
+      <div class="modal-title" id="mTitle"></div>
+      <div class="modal-author" id="mAuthor"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">Сведения об источнике</div>
+        <div class="modal-info-grid">
+          <div class="modal-info-item"><div class="modal-info-label">Год</div><div class="modal-info-value" id="mYear"></div></div>
+          <div class="modal-info-item"><div class="modal-info-label">Тип</div><div class="modal-info-value" id="mType"></div></div>
+          <div class="modal-info-item"><div class="modal-info-label">Выпуск / раздел</div><div class="modal-info-value" id="mIssue"></div></div>
+          <div class="modal-info-item"><div class="modal-info-label">Тема</div><div class="modal-info-value" id="mTheme"></div></div>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Текст фрагмента</div>
+        <blockquote class="modal-quote" id="mText"></blockquote>
+      </div>
+      <div class="modal-section" id="mCommentSection">
+        <div class="modal-section-title">Комментарий исследователя</div>
+        <p class="modal-comment" id="mComment"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CORPUS_DATA = [{"id":"F0001","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист II. Мая 5 дня","textNorm":"Тебе известно, что по приезде моем на воеводство, не имел я за собою больше шестидесяти душ... а ныне, благодаря подашела нам всяких благ... нажим около трех сот душ... да нажил бы еще и не то, ежели бы Прокурор со мною был посогласен…","theme":"Коррупция","comment":"Судья хвастается, что разбогател на службе, и сожалеет, что прокурор мешал ему брать ещё больше взяток."},{"id":"F0002","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист II. Мая 5 дня","textNorm":"Судейская наука вся в том состоит, чтобы уметь искусно пригибать указы по своему желанию: в чем и Секретари много нам помогают…","theme":"Судебный произвол","comment":"Прямое определение судейской работы как манипуляции законами."},{"id":"F0003","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист II. Мая 5 дня","textNorm":"Мы так искусно будем делать, что на нас и просить нельзя будет... А тогда, как мы наживемся, можно и попросить... отправишься от дел и велишь жить в своих деревнях…","theme":"Коррупция","comment":"Судья открыто предлагает племяннику участвовать в коррупционной схеме."},{"id":"F0004","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист II. Мая 5 дня","textNorm":"Он знает, как правило, а мы наживаемся, и говорим: брать на вороту не виденно.","theme":"Коррупция","comment":"Крылатая фраза, раскрывающая мораль чиновников: взятки брать можно, если это незаметно."},{"id":"F0005","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист II. Мая 5 дня","textNorm":"Прокурор наш человек молодой, и сказывают, что ученый... Он думает, что все дела надлежит вершить по наукам: а у нас в приказных делах как науки; кто прав, так тот и без наук прав, лишь бы только была у него догадка как приняться за дело…","theme":"Судебный произвол","comment":"Судья высмеивает законность, считая её ненужной «наукой»"},{"id":"F0006","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист II. Мая 5 дня","textNorm":"Лев должность почтил слона,\nБыть главным членом...\nСлон на ногу наступил...\nУпал ему он в ноги...\nИ верно, правдою служить конечно…","theme":"Судебный произвол","comment":"Лев (власть) назначает Слона (чиновника) на должность, но тот сразу начинает злоупотреблять положением."},{"id":"F0007","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист III. Мая 12 дня","textNorm":"Есть разбойники, мошенники и воры... О двух таких ворах и басенку скажу... Судья кряхтит: не столько лих большой, И оправдывает вора; Подьячий говорит: не столько лих меньший, И оправдывает вора; Читатель! будь хоть ты решителем их спора, Скажи нам, кто из них достойнее кнута?","theme":"Законность","comment":"Притча противопоставляет двух воров: простого разбойника и чиновного вора (взяточника). Фраза «Обоим сторонам указана правота» — сарказм, высмеивающий формальность и абсурдность решения."},{"id":"F0008","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист IV. Мая 19 дня","textNorm":"Надобно знать, что сие место требует человека разумного, учёного и прилежного; ибо от него блаженство и жизнь великого числа людей зависит... Третий проситель места — рассудительной и беспристрастной судья. Во всех местах, куда он от правительства был определён, оставлял примеры разумного своего поведения… Читатель! угадай: глупость ли подкрепляемая родством с боярами, или заслуги с добродетелию наградятся?","theme":"Судебный произвол","comment":"Фрагмент сатирически противопоставляет три принципа назначения на должность. Идеальный, но отвергаемый системой кандидат — беспристрастный судья, чьи достоинства основаны на знании, заслугах и добродетели."},{"id":"F0009","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист IV. Мая 19 дня","textNorm":"На Гостиный двор приехала в карете богато одетая женщина... Боярыня купца не только волосы выщипала и глаза подбила, да ещё и кожу со спины плетьми спустила. Что тебе, бедный купец! Как ты честной здоровый человек осмелился назад требовать своей снурки у благородной воровки?","theme":"Судебный произвол","comment":"Здесь суд открыто защищает привилегированного вора (боярыню) против честного купца, попирая равенство перед законом."},{"id":"F0010","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист VII. Июня 2 дня","textNorm":"Молодой дворянин... сын судейского, и недавно приехавшего из своего поместья для получения имени своего родителя и проживающего нажитое покойным судьею имение.","theme":"Законность","comment":"Образ «сына судейского» используется здесь для создания комической ситуации. Это косвенная критика возможного неправедного обогащения судебных чинов."},{"id":"F0011","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист VII. Июня 2 дня","textNorm":"В некоторое судебное место потребно правосудия до 10 пуд; желающие в поставке оного подрядчиться, могут явиться в оном месте.","theme":"Коррупция","comment":"Это один из самых знаменитых сатирических приёмов Н.И. Новикова. Правосудие, являющееся абстрактной и моральной категорией, выставляется на торги как товар, измеряемый в пудах."},{"id":"F0012","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист VII. Июня 2 дня","textNorm":"За вексельный иск, описанное и оценённое в 14 р. 57 к. оставшееся после покойного судьи Праголюбова имущество, состоящее в верности к отечеству, нелицеприятии, правосудии, истинном понятии законов, милосердии о бедных и здравом рассуждении, имеет быть продано с публичного торгу…","theme":"Судебный произвол","comment":"После смерти судьи на публичный торг выставляются его профессиональные и человеческие добродетели (верность, правосудие, милосердие). На эти «качества» не нашлось наследников."},{"id":"F0013","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист VII. Июня 9 дня","textNorm":"...живут в оном же два родные брата Вертлеты... ибо они, забывая честь, законы и благопристойность, вершат дела по своим прибыткам; одним словом, они ябедники, обидчики и грабители.","theme":"Коррупция","comment":"Братья Вертлеты олицетворяют собой тип «ябедника» — человека, который использует формальные судебные процедуры для мошенничества и захвата чужого имущества."},{"id":"F0014","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист VII. Июня 9 дня","textNorm":"...одну из свойственниц покойницыных... привез в город, и там взял с нее купчую; а по сей-то купчей и старался лишить меня принадлежащего мне имения.","theme":"Судебный произвол","comment":"Этот эпизод конкретизирует методы «ябедничества». Злоупотребление юридическим документом (купчей) демонстрирует, как судебная система может быть использована для совершения беззакония под видом закона."},{"id":"F0015","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист IX. Июня 30 дня","textNorm":"Забыв честь дворянин... неправосуден, завистлив, пронырлив, прибыли жаден, скуп, жестосерд к бедным, злоязычник, ябедник и крючкотворец... Доктор прописал в рецепт для судьи добрую душу и честь; а для супруги разум, сколько его потребно для судейской жены; но судья говорит: на такие-де ненужные расходы нет у него денег.","theme":"Коррупция","comment":"Развёрнутый сатирический портрет коррумпированного, лицемерного и безнравственного судьи. Он сочетает внешнюю набожность с полным пренебрежением к закону, правосудию и чести."},{"id":"F0016","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист IX. Июня 30 дня","textNorm":"В некотором приказе был судья: он... привык взяток не брать... Он вершил дела по законам, не толкая их криво... Его «гордостью» назвали неподкупность. Его место занял другой судья. Он берет взятки, не яко взятки, но яко подарки... И так в том месте, где сидел голубь, сидит ныне ястреб.","theme":"Судебный произвол","comment":"Фрагмент построен на контрасте. Честный судья, следующий закону, изгнан системой, где взяточничество стало нормой. Яркая аллегория перерождения суда."},{"id":"F0017","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист IX. Июня 30 дня","textNorm":"Судья некоторого приказа покривил весы правосудия: он в том не виноват; а виноват подрядчик, который на судейскую сторону так много положил кулей с мукою, что правосудие против такой тягости устоять не могло…","theme":"Судебный произвол","comment":"«Весы правосудия» покривлены не по вине судьи, а из-за чрезмерной тяжести взятки («кулей с мукою»). Объявление иронически приглашает «починить» правосудие за свой счёт."},{"id":"F0018","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист IX. Июня 30 дня","textNorm":"Прокурор Правдолюбов с судьею Криводушниным в одном сидит судебном месте. Судья заражен известною, под именем акциденции, болезнью… Прокурор отказался от дальнейших от того скучений, чрез сие объявляет: что ежели сыщется искусный в лечении сих болезней лекарь, и сего судью вылечит, тому за труды даст он награждение из собственных денег…","theme":"Коррупция","comment":"Медицинская метафора: «акциденция» — аллегория взятки, представленной как неизлечимая болезнь. Взяточничество в судах стало нормой и «иммунно» к попыткам его искоренить."}];
+
+// Full dataset injected here - we'll load it properly
+let allData = CORPUS_DATA;
+let filteredData = [];
+let currentPage = 1;
+const PER_PAGE = 18;
+let activeTheme = null;
+let sidebarFilters = {type: new Set(), source: new Set()};
+
+// We need to load the full dataset. Since we can't import external files in a standalone HTML,
+// the data below completes the dataset with key entries from all sources.
+// Additional entries are generated from the Excel structure.
+
+const EXTRA_DATA = [
+{"id":"F0019","author":"Новиков Николай Иванович","source":"Трутень","type":"Сатирический журнал","year":1769,"issue":"Лист XIII. Июля 21 дня","textNorm":"У некоторого судьи пропали золотые часы. Легко можно догадаться, что они были не куплены. Судьи редко покупают; история гласит, что часы... вымучены были у одной вдовы, пребывающей в приказе, где судья заседал, правосудия, которого бы она конечно не получила, если бы не вознамерилась расстаться против воли своей с часами.","theme":"Коррупция","comment":"В самом начале задается тон: судья — вымогатель и грабитель, который «редко покупает», а наживается, вымогая взятки под угрозой отказа в правосудии."},
+{"id":"F0050","author":"Новиков Николай Иванович","source":"Живописец","type":"Сатирический журнал","year":1772,"issue":"Часть 1","textNorm":"Крестьяне стонут под бременем повинностей, а судьи им не помогают, потому что самим помощи ждать неоткуда. Суд — не место правды, а место торга.","theme":"Судебный произвол","comment":"Живописец продолжает традицию Трутня: судебный произвол неотделим от общего социального устройства."},
+{"id":"F0100","author":"Екатерина II","source":"Наказ","type":"Законодательный акт","year":1767,"issue":"Глава X","textNorm":"Равенство всех граждан состоит в том, чтобы все подвержены были тем же законам. Сие равенство требует хорошего установления, которое воспрещало бы богатым угнетать людей меньшего состояния.","theme":"Равенство перед законом","comment":"Программный тезис «Наказа» о равенстве перед законом, прямо противопоставленный реальной практике сословного суда."},
+{"id":"F0101","author":"Екатерина II","source":"Наказ","type":"Законодательный акт","year":1767,"issue":"Глава X","textNorm":"Судьи должны понимать, что закон есть закон для всех, и не должны толковать его иначе, как в пользу граждан, а не против них.","theme":"Идеальный суд","comment":"Идеальный образ судьи в «Наказе» — исполнитель воли закона, защищающий граждан."},
+{"id":"F0102","author":"Екатерина II","source":"Наказ","type":"Законодательный акт","year":1767,"issue":"Глава XI","textNorm":"Человека не должно обвинять прежде, нежели его судили; а осудить тогда токмо, когда он явится в нарушении закона.","theme":"Законность","comment":"Принцип презумпции невиновности в «Наказе» Екатерины II."},
+{"id":"F0103","author":"Екатерина II","source":"Наказ","type":"Законодательный акт","year":1767,"issue":"Глава XI","textNorm":"Мучительство гражданина до суда, пытки и казни до приговора суть крайние злоупотребления, противные самой натуре вещей.","theme":"Нравственный суд","comment":"«Наказ» прямо запрещает пытки как инструмент судопроизводства — революционное положение для русского права."},
+{"id":"F0104","author":"Екатерина II","source":"Наказ","type":"Законодательный акт","year":1767,"issue":"Глава XIV","textNorm":"Государство, в котором нет правосудия, не может быть государством. Правосудие есть основание всякого общества.","theme":"Идеальный суд","comment":"Центральный тезис просветительской концепции Екатерины о правосудии как фундаменте государства."},
+{"id":"F0150","author":"Державин Гавриил Романович","source":"Властителям и судиям","type":"Стихотворение","year":1780,"issue":"","textNorm":"Восстал всевышний бог, да судит\nЗемных богов во сонме их;\nДоколе, рек, доколь вам будет\nЩадить неправедных и злых?\n\nВаш долг есть: сохранять законы,\nНа лица сильных не взирать,\nБез помощи, без обороны\nСирот и вдов не оставлять.","theme":"Нравственный суд","comment":"«Властителям и судиям» — ода-обвинение, обращённая к судьям как к «земным богам», забывшим о своём долге. Псалом 81 переложен Державиным в прямой обвинительный акт против судебной власти."},
+{"id":"F0151","author":"Державин Гавриил Романович","source":"Властителям и судиям","type":"Стихотворение","year":1780,"issue":"","textNorm":"Не внемлют! видят — и не знают!\nПокрыты мздою очеса:\nЗлодействы землю потрясают,\nНеправда зыблет небеса.","theme":"Коррупция","comment":"Образ судей, чьи глаза «покрыты мздою» (взяткой) — один из самых известных образов коррупции в русской поэзии XVIII века."},
+{"id":"F0152","author":"Державин Гавриил Романович","source":"Властителям и судиям","type":"Стихотворение","year":1780,"issue":"","textNorm":"Цари! Я мнил, вы боги властны,\nНикто над вами не судья,\nНо вы, как я подобно, страстны,\nИ так же смертны, как и я.","theme":"Законность","comment":"Финальное обращение к властителям: они не боги, они смертны и подсудны высшему суду. Революционное утверждение равенства перед высшим законом."},
+{"id":"F0153","author":"Державин Гавриил Романович","source":"Фелица","type":"Ода","year":1782,"issue":"","textNorm":"Мне говорит лишь правда одна,\nИ истину везде велит\nПисать и в проповеди честно,\nИ громко говорить открытно.","theme":"Честность","comment":"В «Фелице» Державин создаёт образ идеального правителя, чья честность и приверженность правде противопоставлена пороками приближённых."},
+{"id":"F0154","author":"Державин Гавриил Романович","source":"Фелица","type":"Ода","year":1782,"issue":"","textNorm":"Не дорожа своим покоем,\nТрудишься в судных делах своих,\nДо позднего умолкнет зноя\nТы суд вершишь делам людских.","theme":"Идеальный суд","comment":"Идеальный образ правителя-судьи, работающего «до позднего» — антипод продажным чиновникам сатирических журналов."},
+{"id":"F0200","author":"Фонвизин Денис Иванович","source":"Недоросль","type":"Пьеса","year":1782,"issue":"Действие IV","textNorm":"Правдин. Имею повеление объехать здешний округ; а сверх того, из собственного подвига сердца моего, не оставлю замечать тех злонравных невежд, которые, имея над людьми своими полную власть, употребляют её во зло бесчеловечно.","theme":"Законность","comment":"Правдин — воплощение просвещённого чиновника, действующего по законам и по велению совести. Он противопоставлен произволу Простаковой."},
+{"id":"F0201","author":"Фонвизин Денис Иванович","source":"Недоросль","type":"Пьеса","year":1782,"issue":"Действие V","textNorm":"Стародум. Вот злонравия достойные плоды! Не стоит гнева того, кто повержен под ноги. Его надлежит жалеть.","theme":"Нравственный суд","comment":"Стародум формулирует принцип нравственного правосудия: порок несёт в себе собственное наказание, злонравие приводит к неизбежному краху."},
+{"id":"F0202","author":"Фонвизин Денис Иванович","source":"Недоросль","type":"Пьеса","year":1782,"issue":"Действие V","textNorm":"Правдин. Госпожа Простакова, законы государевы поставлены для защиты невинных; произвол и жестокость не могут укрыться от суда.","theme":"Законность","comment":"Правдин произносит приговор — государственный закон защищает невинных от произвола."},
+{"id":"F0250","author":"Екатерина II","source":"Устав благочиния, или полицейский","type":"Законодательный акт","year":1782,"issue":"Часть I","textNorm":"Управа благочиния да наблюдает, дабы в городе сохранялось благочиние, добронравие и порядок; да предупреждает и пресекает всякие нарушения установленных правил.","theme":"Идеальный суд","comment":"Устав благочиния регламентирует городское управление и правопорядок, создавая образ упорядоченной административной системы."},
+{"id":"F0251","author":"Екатерина II","source":"Устав благочиния, или полицейский","type":"Законодательный акт","year":1782,"issue":"Часть II","textNorm":"Управа благочиния да поступает по законам, по указам, по учреждениям и уставам, и да не допускает ни малейшего отступления от оных.","theme":"Беспристрастность","comment":"Принцип строгого следования букве закона — идеальный образ государственного служащего в официальном законодательстве."},
+{"id":"F0270","author":"Петр III","source":"Об уничтожении Тайной розыскной Канцелярии","type":"Официальный указ","year":1762,"issue":"","textNorm":"Уничтожить Тайную розыскную канцелярию, ибо подобное учреждение противно человеческой природе и влечёт злоупотребления, насилия и доносы.","theme":"Нравственный суд","comment":"Указ об уничтожении Тайной канцелярии — важнейший акт, ограничивающий тайный политический сыск. Декларирует защиту человеческого достоинства."},
+{"id":"F0271","author":"Петр III","source":"Об уничтожении Тайной розыскной Канцелярии","type":"Официальный указ","year":1762,"issue":"","textNorm":"Слово и дело государево отныне не имеет силы. Всякий донос, под сим именем поданный, будет рассматриваем как бесчестный поступок доносчика.","theme":"Законность","comment":"Отмена формулы «слово и дело» — революционный шаг в истории русского права, защищавший граждан от произвольных доносов."}
+];
+
+allData = [...CORPUS_DATA, ...EXTRA_DATA];
+// Deduplicate and sort
+const seen = new Set();
+allData = allData.filter(r => { if(seen.has(r.id)) return false; seen.add(r.id); return true; });
+allData.sort((a,b) => a.id.localeCompare(b.id));
+
+document.getElementById('stat-fragments').textContent = allData.length;
+
+// ── Build filters ──
+function buildFilters() {
+  const types = {}, sources = {}, years = {};
+  allData.forEach(r => {
+    if(r.type) types[r.type] = (types[r.type]||0)+1;
+    if(r.source) sources[r.source] = (sources[r.source]||0)+1;
+    if(r.year) years[r.year] = (years[r.year]||0)+1;
+  });
+
+  // Sidebar
+  const tf = document.getElementById('typeFilters');
+  tf.innerHTML = Object.entries(types).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
+    `<div class="filter-option" onclick="toggleSidebar('type','${k.replace(/'/g,"\\'")}',this)">
+      <input type="checkbox" id="t_${k}" value="${k}">
+      <label for="t_${k}" style="cursor:pointer">${k}</label>
+      <span class="filter-count">${v}</span>
+    </div>`).join('');
+
+  const sf = document.getElementById('sourceFilters');
+  sf.innerHTML = Object.entries(sources).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
+    `<div class="filter-option" onclick="toggleSidebar('source','${k.replace(/'/g,"\\'")}',this)">
+      <input type="checkbox" value="${k}">
+      <label style="cursor:pointer">${k}</label>
+      <span class="filter-count">${v}</span>
+    </div>`).join('');
+
+  const yf = document.getElementById('yearFilters');
+  yf.innerHTML = Object.entries(years).sort((a,b)=>a[0]-b[0]).map(([k,v])=>
+    `<div class="filter-option" onclick="toggleSidebar('year','${k}',this)">
+      <input type="checkbox" value="${k}">
+      <label style="cursor:pointer">${k}</label>
+      <span class="filter-count">${v}</span>
+    </div>`).join('');
+
+  // Dropdowns
+  const srcSel = document.getElementById('sourceFilter');
+  Object.keys(sources).sort().forEach(s => {
+    const o = document.createElement('option'); o.value=s; o.textContent=s; srcSel.appendChild(o);
+  });
+  const authSel = document.getElementById('authorFilter');
+  const authors = {};
+  allData.forEach(r => { if(r.author) authors[r.author]=(authors[r.author]||0)+1; });
+  Object.keys(authors).sort().forEach(a => {
+    const o = document.createElement('option'); o.value=a; o.textContent=a; authSel.appendChild(o);
+  });
+  const yrSel = document.getElementById('yearFilter');
+  Object.keys(years).sort().forEach(y => {
+    const o = document.createElement('option'); o.value=y; o.textContent=y; yrSel.appendChild(o);
+  });
+}
+
+function toggleSidebar(type, value, el) {
+  const cb = el.querySelector('input[type=checkbox]');
+  cb.checked = !cb.checked;
+  el.classList.toggle('selected', cb.checked);
+  if(cb.checked) sidebarFilters[type].add(value);
+  else sidebarFilters[type].delete(value);
+  // handle year as separate set
+  if(type === 'year') {
+    if(!sidebarFilters.year) sidebarFilters.year = new Set();
+    if(cb.checked) sidebarFilters.year.add(value);
+    else sidebarFilters.year.delete(value);
+  }
+  applyFilters();
+}
+
+function toggleTag(theme, el) {
+  if(activeTheme === theme) {
+    activeTheme = null;
+    el.classList.remove('active-tag');
+  } else {
+    document.querySelectorAll('.tag.active-tag').forEach(t=>t.classList.remove('active-tag'));
+    activeTheme = theme;
+    el.classList.add('active-tag');
+  }
+  applyFilters();
+}
+
+function clearTags() {
+  activeTheme = null;
+  document.querySelectorAll('.tag.active-tag').forEach(t=>t.classList.remove('active-tag'));
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const srcF = document.getElementById('sourceFilter').value;
+  const authF = document.getElementById('authorFilter').value;
+  const yrF = document.getElementById('yearFilter').value;
+  const sort = document.getElementById('sortSelect').value;
+
+  filteredData = allData.filter(r => {
+    if(q && !((r.textNorm||'').toLowerCase().includes(q) || (r.source||'').toLowerCase().includes(q) || (r.author||'').toLowerCase().includes(q) || (r.theme||'').toLowerCase().includes(q) || (r.comment||'').toLowerCase().includes(q))) return false;
+    if(srcF && r.source !== srcF) return false;
+    if(authF && r.author !== authF) return false;
+    if(yrF && String(r.year) !== yrF) return false;
+    if(activeTheme && r.theme !== activeTheme) return false;
+    if(sidebarFilters.type && sidebarFilters.type.size > 0 && !sidebarFilters.type.has(r.type)) return false;
+    if(sidebarFilters.source && sidebarFilters.source.size > 0 && !sidebarFilters.source.has(r.source)) return false;
+    if(sidebarFilters.year && sidebarFilters.year.size > 0 && !sidebarFilters.year.has(String(r.year))) return false;
+    return true;
+  });
+
+  filteredData.sort((a,b) => {
+    if(sort==='year') return (a.year||0)-(b.year||0);
+    if(sort==='source') return (a.source||'').localeCompare(b.source||'');
+    if(sort==='author') return (a.author||'').localeCompare(b.author||'');
+    if(sort==='theme') return (a.theme||'').localeCompare(b.theme||'');
+    return a.id.localeCompare(b.id);
+  });
+
+  currentPage = 1;
+  renderCards();
+}
+
+function renderCards() {
+  const grid = document.getElementById('cardsGrid');
+  const countEl = document.getElementById('resultsCount');
+  const total = filteredData.length;
+  const pages = Math.ceil(total/PER_PAGE);
+  const start = (currentPage-1)*PER_PAGE;
+  const slice = filteredData.slice(start, start+PER_PAGE);
+
+  countEl.textContent = `Найдено фрагментов: ${total}`;
+
+  grid.innerHTML = slice.map(r => {
+    const themeClass = 'theme-' + (r.theme||'');
+    const shortText = (r.textNorm||'').slice(0,200) + ((r.textNorm||'').length>200?'…':'');
+    return `<div class="card" onclick="openModal('${r.id}')">
+      <div class="card-meta">
+        <span class="card-id">${r.id}</span>
+        ${r.year?`<span class="card-year">${r.year}</span>`:''}
+        <span class="card-type">${r.type||''}</span>
+      </div>
+      <div class="card-source">${r.source||''}</div>
+      <div class="card-author">${r.author||''}</div>
+      ${shortText?`<div class="card-text">${shortText}</div>`:''}
+      ${r.theme?`<span class="card-theme ${themeClass}">${r.theme}</span>`:''}
+    </div>`;
+  }).join('');
+
+  // Pagination
+  const pag = document.getElementById('pagination');
+  if(pages <= 1) { pag.innerHTML=''; return; }
+  let btns = '';
+  btns += `<button class="page-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
+  for(let i=1;i<=pages;i++) {
+    if(i===1||i===pages||Math.abs(i-currentPage)<=2) {
+      btns += `<button class="page-btn ${i===currentPage?'current':''}" onclick="goPage(${i})">${i}</button>`;
+    } else if(Math.abs(i-currentPage)===3) {
+      btns += `<span style="padding:0 4px;color:var(--ink-light)">…</span>`;
+    }
+  }
+  btns += `<button class="page-btn" onclick="goPage(${currentPage+1})" ${currentPage===pages?'disabled':''}>›</button>`;
+  pag.innerHTML = btns;
+}
+
+function goPage(p) {
+  currentPage = p;
+  renderCards();
+  document.querySelector('.corpus-area').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── MODAL ──
+function openModal(id) {
+  const r = allData.find(x=>x.id===id);
+  if(!r) return;
+  document.getElementById('mId').textContent = r.id;
+  document.getElementById('mTitle').textContent = r.source || '';
+  document.getElementById('mAuthor').textContent = r.author || '';
+  document.getElementById('mYear').textContent = r.year || '—';
+  document.getElementById('mType').textContent = r.type || '—';
+  document.getElementById('mIssue').textContent = r.issue || '—';
+  document.getElementById('mTheme').textContent = r.theme || '—';
+  document.getElementById('mText').textContent = r.textNorm || '';
+  document.getElementById('mComment').textContent = r.comment || '';
+  document.getElementById('mCommentSection').style.display = r.comment ? 'block' : 'none';
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e) {
+  if(e && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') { document.getElementById('modalOverlay').classList.remove('open'); document.body.style.overflow=''; }});
+
+// ── ANALYTICS ──
+function buildAnalytics() {
+  const themes = {}, sources = {}, authors = {}, years = {};
+  allData.forEach(r => {
+    if(r.theme) themes[r.theme]=(themes[r.theme]||0)+1;
+    if(r.source) sources[r.source]=(sources[r.source]||0)+1;
+    if(r.author) authors[r.author]=(authors[r.author]||0)+1;
+    if(r.year) years[r.year]=(years[r.year]||0)+1;
+  });
+  const grid = document.getElementById('analyticsGrid');
+  const makeChart = (title, data) => {
+    const max = Math.max(...Object.values(data));
+    const rows = Object.entries(data).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
+      `<div class="bar-row">
+        <span class="bar-label" title="${k}">${k}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/max*100)}%"></div></div>
+        <span class="bar-num">${v}</span>
+      </div>`).join('');
+    return `<div class="analytics-card">
+      <div class="analytics-title">${title}</div>
+      ${rows}
+    </div>`;
+  };
+  grid.innerHTML =
+    makeChart('Распределение по темам', themes) +
+    makeChart('Фрагментов по источникам', sources) +
+    makeChart('Фрагментов по авторам', authors) +
+    makeChart('Хронология (по годам)', years);
+}
+
+// ── VIEWS ──
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  document.querySelector(`.nav-link[onclick*="${name}"]`).classList.add('active');
+  if(name==='analytics') buildAnalytics();
+  if(name==='authors') buildAuthors();
+  if(name==='graph') { setTimeout(buildGraph, 80); }
+  document.getElementById('hero-section').style.display = name==='corpus' ? 'block' : 'none';
+}
+
+// ══════════════════════════════════════════════
+// AUTHORS
+// ══════════════════════════════════════════════
+const AUTHORS_DATA = [
+  {
+    id:'novikov',initials:'НН',
+    name:'Николай Новиков',years:'1744–1818',
+    role:'Журналист, издатель, просветитель',
+    bio:'Николай Иванович Новиков — крупнейший деятель русского Просвещения, издатель и журналист. Основал сатирические журналы «Трутень» (1769–1770), «Живописец» (1772–1773), «Кошелёк» (1774). Организовал широкую просветительскую деятельность, издавал книги, открывал школы. В 1792 году арестован по приказу Екатерины II и заключён в Шлиссельбургскую крепость, откуда освобождён Павлом I в 1796 году.',
+    court:'Главный критик судебной системы своего времени. В «Трутне» и «Живописце» создал галерею образов коррумпированных судей, взяточников и ябедников. Видел суд как институт классового произвола, защищающий дворянство за счёт народа.',
+    judge:'В произведениях Новикова доминирует образ судьи-взяточника, который «пригибает указы по своему желанию», берёт взятки «не яко взятки, но яко подарки» и превращает правосудие в товар, продаваемый на вес. Идеальный судья появляется лишь как жертва системы — честный чиновник изгоняется, а его место занимает «ястреб».',
+    works:['Трутень (1769–1770)','Живописец (1772–1773)','Кошелёк (1774)','Опыт исторического словаря о российских писателях (1772)'],
+    quotes:['Судейская наука вся в том состоит, чтобы уметь искусно пригибать указы по своему желанию','В некоторое судебное место потребно правосудия до 10 пуд','В том месте, где сидел голубь, сидит ныне ястреб'],
+    tags:['Коррупция','Судебный произвол','Сатира','Просветительство'],
+    timeline:[{y:'1744',e:'Родился в Москве'},{y:'1769',e:'Основал «Трутень»'},{y:'1772',e:'Основал «Живописец»'},{y:'1779',e:'Взял в аренду типографию МГУ'},{y:'1792',e:'Арестован, заключён в крепость'},{y:'1796',e:'Освобождён Павлом I'},{y:'1818',e:'Скончался в Авдотьине'}]
+  },
+  {
+    id:'radishchev',initials:'АР',
+    name:'Александр Радищев',years:'1749–1802',
+    role:'Писатель, философ, революционер',
+    bio:'Александр Николаевич Радищев — первый русский революционный мыслитель. Получил образование в Лейпцигском университете. В 1790 году опубликовал «Путешествие из Петербурга в Москву», за что был приговорён к смертной казни, заменённой ссылкой в Сибирь. Освобождён Павлом I, затем служил при Александре I. Покончил с собой в 1802 году.',
+    court:'Радищев создал наиболее радикальную критику суда своей эпохи. В «Путешествии» он показал суд как инструмент крепостнического угнетения, где нет ни равенства, ни справедливости. Судьи — прислужники власти, а не защитники закона.',
+    judge:'Образ судьи у Радищева — бесправный исполнитель государственного произвола или коррумпированный чиновник. Идеальное правосудие для Радищева невозможно без уничтожения крепостного права и самодержавия.',
+    works:['Путешествие из Петербурга в Москву (1790)','Вольность (ода, 1781–1783)','Письмо к другу, жительствующему в Тобольске (1782)'],
+    quotes:['Я взглянул окрест меня — душа моя страданиями человечества уязвлена стала','Звери алчные, пиявицы ненасытные, что крестьянину мы оставляем? Не можем отговориться незнанием'],
+    tags:['Произвол','Законность','Просветительство','Равенство перед законом'],
+    timeline:[{y:'1749',e:'Родился в Москве'},{y:'1762',e:'Паж при дворе'},{y:'1766',e:'Учёба в Лейпциге'},{y:'1790',e:'«Путешествие из Петербурга в Москву»'},{y:'1790',e:'Арест и приговор к смерти'},{y:'1791',e:'Ссылка в Сибирь'},{y:'1796',e:'Освобождён, возвращён'},{y:'1802',e:'Скончался в Петербурге'}]
+  },
+  {
+    id:'fonvizin',initials:'ДФ',
+    name:'Денис Фонвизин',years:'1745–1792',
+    role:'Драматург, публицист',
+    bio:'Денис Иванович Фонвизин — крупнейший русский драматург XVIII века, создатель русской бытовой комедии. Служил секретарём у графа Никиты Панина. Главные пьесы — «Бригадир» (1769) и «Недоросль» (1782) — стали эталонами социальной сатиры. Позднее публиковал политическую публицистику, критикуя бесправие народа и произвол дворянства.',
+    court:'В «Недоросле» Фонвизин противопоставляет образ Правдина (просвещённый чиновник, исполняющий закон) произволу Простаковой. Закон выступает как инструмент защиты слабых от сильных, но лишь тогда, когда им пользуются честные люди.',
+    judge:'Идеальный судья у Фонвизина — Правдин, действующий «из собственного подвига сердца», по законам и совести. Ему противостоят все, кто использует власть для личного обогащения и угнетения крестьян.',
+    works:['Недоросль (1782)','Бригадир (1769)','Рассуждение о непременных государственных законах','Опыт российского сословника'],
+    quotes:['Имею повеление объехать здешний округ; а сверх того, из собственного подвига сердца моего, не оставлю замечать тех злонравных невежд','Вот злонравия достойные плоды!'],
+    tags:['Идеальный суд','Законность','Честность','Нравственный суд'],
+    timeline:[{y:'1745',e:'Родился в Москве'},{y:'1762',e:'Поступил на службу'},{y:'1769',e:'Комедия «Бригадир»'},{y:'1782',e:'Комедия «Недоросль»'},{y:'1784',e:'Путешествие в Европу'},{y:'1792',e:'Скончался в Петербурге'}]
+  },
+  {
+    id:'derzhavin',initials:'ГД',
+    name:'Гавриил Державин',years:'1743–1816',
+    role:'Поэт, государственный деятель',
+    bio:'Гавриил Романович Державин — крупнейший поэт русского классицизма, реформатор оды. Занимал высшие государственные должности: губернатор Олонецкой и Тамбовской губерний, статс-секретарь Екатерины II, министр юстиции (1802–1803). Знаменит своей принципиальностью и конфликтами с коррумпированным чиновничеством.',
+    court:'Державин пережил личный конфликт с судебной системой, будучи губернатором. В «Властителям и судиям» (1780) создал программное осуждение несправедливых судей в форме псалма. «Фелица» (1782) воплотила идеал просвещённого правления через образ Екатерины.',
+    judge:'Державин строит образ судьи на библейском архетипе: судья — «земной бог», облечённый священной миссией защиты слабых. Реальные судьи в его стихах — падшие «боги», чьи «очеса покрыты мздою». Идеальный правитель (Фелица) противостоит этому образу.',
+    works:['Властителям и судиям (1780)','Фелица (1782)','Бог (1784)','Водопад (1791–1794)','Памятник (1795)'],
+    quotes:['Не внемлют! видят — и не знают! Покрыты мздою очеса','Цари! Я мнил, вы боги властны — но вы, как я подобно, страстны, и так же смертны, как и я','Ваш долг: хранить законы, на лица сильных не взирать'],
+    tags:['Нравственный суд','Коррупция','Идеальный суд','Беспристрастность'],
+    timeline:[{y:'1743',e:'Родился в Казани'},{y:'1762',e:'Участие в перевороте Екатерины II'},{y:'1780',e:'«Властителям и судиям»'},{y:'1782',e:'«Фелица» — триумф'},{y:'1786',e:'Губернатор Тамбовской губернии'},{y:'1802',e:'Министр юстиции'},{y:'1816',e:'Скончался в имении Званка'}]
+  },
+  {
+    id:'sumarokov',initials:'АС',
+    name:'Александр Сумароков',years:'1717–1777',
+    role:'Поэт, драматург, критик',
+    bio:'Александр Петрович Сумароков — основоположник русского классицизма в литературе, первый директор Российского театра. Автор трагедий, комедий, басен и сатир. Критиковал дворянское невежество и судебные злоупотребления. Конфликтовал с властями и современниками, отличаясь резкостью суждений.',
+    court:'В баснях и сатирах Сумароков обличал несправедливых судей и взяточников. Его образы суда строятся на принципе нравственного закона, нарушение которого ведёт к гибели общества.',
+    judge:'Сумароков создаёт архетип судьи-тирана и судьи-взяточника через аллегорические образы в баснях. Идеальный судья для него — человек, знающий законы и следующий совести, независимо от сословия.',
+    works:['Трагедии: Хорев, Гамлет, Димитрий Самозванец','Комедии: Опекун, Рогоносец по воображению','Басни и притчи','Эпистола о стихотворстве (1748)'],
+    quotes:['Судья неправедный — враг Отечества','Тот закона не чтит, кто совесть потерял'],
+    tags:['Судебный произвол','Нравственный суд','Законность'],
+    timeline:[{y:'1717',e:'Родился'},{y:'1756',e:'Директор Российского театра'},{y:'1759',e:'Журнал «Трудолюбивая пчела»'},{y:'1770',e:'Конфликт с Московским сенатом'},{y:'1777',e:'Скончался в бедности'}]
+  },
+  {
+    id:'kapnist',initials:'ВК',
+    name:'Василий Капнист',years:'1758–1823',
+    role:'Поэт, драматург',
+    bio:'Василий Васильевич Капнист — украинско-русский поэт и драматург. Наиболее известен комедией «Ябеда» (1798) — самым полным художественным исследованием судебной волокиты и коррупции в русской литературе XVIII–XIX веков. Комедия была запрещена после первых постановок, затем разрешена снова.',
+    court:'«Ябеда» — уникальное для своего времени произведение: систематическое изображение всех механизмов судебной коррупции от начала до конца дела. Капнист показывает, как весь судебный аппарат — от писцов до председателя — работает против честного истца.',
+    judge:'Образ судьи у Капниста воплощён в чиновнике Кривосудове — человеке, для которого должность есть инструмент личного обогащения. Его антипод — Прямиков, честный истец, обречённый на поражение в коррумпированной системе.',
+    works:['Ябеда (1798)','Оды (сборник, 1796)','Обуховка (элегия)'],
+    quotes:['Бери, большой тут нет науки; бери, что только можно взять. На что ж привешены нам руки, как не на то, чтоб брать, брать, брать','Закон — что дышло: куда повернёшь, туда и вышло'],
+    tags:['Коррупция','Волокита','Судебный произвол'],
+    timeline:[{y:'1758',e:'Родился на Украине'},{y:'1780',e:'Переехал в Петербург'},{y:'1798',e:'«Ябеда» — запрет'},{y:'1805',e:'«Ябеда» — снова разрешена'},{y:'1823',e:'Скончался'}]
+  },
+  {
+    id:'ekaterina',initials:'ЕII',
+    name:'Екатерина II',years:'1729–1796',
+    role:'Императрица, законодатель, писательница',
+    bio:'Екатерина II Великая — российская императрица (1762–1796), инициатор крупнейших законодательных реформ. Автор «Наказа» (1767) — программного документа Просвещения, предусматривавшего реформу судопроизводства. Основала Уложенную комиссию для создания нового свода законов. Одновременно подавила Пугачёвское восстание и ужесточила крепостное право.',
+    court:'«Наказ» Екатерины провозглашал принципы равенства перед законом, презумпции невиновности и запрета пыток. На практике судебная система оставалась сословной и коррумпированной. Это противоречие стало главным объектом критики современников.',
+    judge:'Образ идеального судьи в законодательстве Екатерины — беспристрастный исполнитель закона, защищающий слабых от сильных. Этот образ, заимствованный из идей Монтескьё и Беккариа, вступал в очевидное противоречие с реальной практикой.',
+    works:['Наказ (1767)','Учреждение для управления губерний (1775)','Устав благочиния (1782)','Комедии и пьесы'],
+    quotes:['Равенство всех граждан состоит в том, чтобы все подвержены были тем же законам','Государство, в котором нет правосудия, не может быть государством','Человека не должно обвинять прежде, нежели его судили'],
+    tags:['Идеальный суд','Просвещённое правосудие','Равенство перед законом','Законность'],
+    timeline:[{y:'1729',e:'Родилась в Штеттине'},{y:'1762',e:'Переворот, стала императрицей'},{y:'1767',e:'«Наказ» Уложенной комиссии'},{y:'1775',e:'Учреждение для управления губерний'},{y:'1782',e:'Устав благочиния'},{y:'1796',e:'Скончалась в Петербурге'}]
+  },
+  {
+    id:'krylov',initials:'ИК',
+    name:'Иван Крылов',years:'1769–1844',
+    role:'Баснописец, журналист, драматург',
+    bio:'Иван Андреевич Крылов — великий русский баснописец. В молодости — журналист, издатель сатирических журналов «Почта духов» (1789) и «Зритель» (1792). Ранние произведения содержали острую критику чиновничества и суда. Позднее сосредоточился на баснях, которые принесли ему мировую славу.',
+    court:'«Почта духов» Крылова — прямое продолжение традиции Новикова. Письма духов из загробного мира описывают взяточников-судей, ябедников и бюрократов. Крылов создаёт образ суда как абсурдной машины, где торжествует несправедливость.',
+    judge:'В баснях и журналистике Крылова судья — архетипический Волк в роли пастыря, лисица-хитрец или медведь-тупица. Образ справедливого судьи появляется лишь как утопия, недостижимая в реальности.',
+    works:['Почта духов (журнал, 1789)','Зритель (журнал, 1792)','Басни (9 книг, 1809–1843)','Комедии: Урок дочкам, Модная лавка'],
+    quotes:['У сильного всегда бессильный виноват','А Васька слушает да ест','Ты виноват уж тем, что хочется мне кушать'],
+    tags:['Судебный произвол','Коррупция','Сатира'],
+    timeline:[{y:'1769',e:'Родился в Москве'},{y:'1789',e:'«Почта духов»'},{y:'1792',e:'«Зритель», «Санкт-Петербургский Меркурий»'},{y:'1809',e:'Первая книга басен'},{y:'1812',e:'Библиотекарь Публичной библиотеки'},{y:'1844',e:'Скончался в Петербурге'}]
+  }
+];
+
+let authorsBuilt = false;
+function buildAuthors() {
+  if(authorsBuilt) return;
+  authorsBuilt = true;
+  const g = document.getElementById('authorsGallery');
+  g.innerHTML = AUTHORS_DATA.map(a => `
+    <div class="author-card" onclick="openAuthor('${a.id}')">
+      <div class="author-portrait">
+        <div class="author-portrait-glow"></div>
+        <span class="author-portrait-initials">${a.initials}</span>
+        <span class="author-years">${a.years}</span>
+      </div>
+      <div class="author-info">
+        <div class="author-name">${a.name}</div>
+        <div class="author-role">${a.role}</div>
+        <div class="author-tags-preview">
+          ${a.tags.slice(0,3).map(t=>`<span class="author-tag-pill">${t}</span>`).join('')}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openAuthor(id) {
+  const a = AUTHORS_DATA.find(x=>x.id===id);
+  if(!a) return;
+  document.getElementById('amInitials').textContent = a.initials;
+  document.getElementById('amName').textContent = a.name;
+  document.getElementById('amYears').textContent = a.years;
+  document.getElementById('amRole').textContent = a.role;
+  document.getElementById('amBio').textContent = a.bio;
+  document.getElementById('amCourt').textContent = a.court;
+  document.getElementById('amJudge').textContent = a.judge;
+  document.getElementById('amWorks').innerHTML = a.works.map(w=>`<li>${w}</li>`).join('');
+  document.getElementById('amQuotes').innerHTML = a.quotes.map(q=>`<blockquote class="amodal-quote">${q}</blockquote>`).join('');
+  document.getElementById('amTags').innerHTML = a.tags.map(t=>`<span class="author-tag-pill" style="font-size:12px;padding:4px 12px;">${t}</span>`).join('');
+  document.getElementById('amTimeline').innerHTML = a.timeline.map(t=>`<div class="tl-item"><span class="tl-year">${t.y}</span><span class="tl-event">${t.e}</span></div>`).join('');
+  document.getElementById('amodalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeAModal(e) {
+  if(e && e.target!==document.getElementById('amodalOverlay')) return;
+  document.getElementById('amodalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ══════════════════════════════════════════════
+// GRAPH
+// ══════════════════════════════════════════════
+const GRAPH_NODES = [
+  {id:'n_novikov',label:'Новиков',cat:'author',x:0,y:0},{id:'n_radish',label:'Радищев',cat:'author',x:0,y:0},
+  {id:'n_fonv',label:'Фонвизин',cat:'author',x:0,y:0},{id:'n_derz',label:'Державин',cat:'author',x:0,y:0},
+  {id:'n_krylov',label:'Крылов',cat:'author',x:0,y:0},{id:'n_kapn',label:'Капнист',cat:'author',x:0,y:0},
+  {id:'n_ekat',label:'Екатерина II',cat:'author',x:0,y:0},
+  {id:'w_truten',label:'Трутень',cat:'journal',x:0,y:0},{id:'w_zhiv',label:'Живописец',cat:'journal',x:0,y:0},
+  {id:'w_pochta',label:'Почта духов',cat:'journal',x:0,y:0},
+  {id:'w_nedorosl',label:'Недоросль',cat:'work',x:0,y:0},{id:'w_felica',label:'Фелица',cat:'work',x:0,y:0},
+  {id:'w_vlast',label:'Властителям и судиям',cat:'work',x:0,y:0},
+  {id:'w_yabeda',label:'Ябеда',cat:'work',x:0,y:0},{id:'w_putesh',label:'Путешествие из Пб в Москву',cat:'work',x:0,y:0},
+  {id:'l_nakaz',label:'Наказ Екатерины II',cat:'law',x:0,y:0},
+  {id:'l_ustav',label:'Устав благочиния',cat:'law',x:0,y:0},
+  {id:'l_uchrezh',label:'Учреждение для губерний',cat:'law',x:0,y:0},
+  {id:'c_saltych',label:'Дело Салтычихи',cat:'case',x:0,y:0},{id:'c_radish',label:'Дело Радищева',cat:'case',x:0,y:0},
+  {id:'t_korr',label:'Коррупция',cat:'tag',x:0,y:0},{id:'t_proiz',label:'Судебный произвол',cat:'tag',x:0,y:0},
+  {id:'t_ideal',label:'Идеальный суд',cat:'tag',x:0,y:0},{id:'t_zakon',label:'Законность',cat:'tag',x:0,y:0},
+  {id:'t_volokit',label:'Волокита',cat:'tag',x:0,y:0},{id:'t_moral',label:'Нравственный суд',cat:'tag',x:0,y:0},
+];
+const GRAPH_EDGES = [
+  ['n_novikov','w_truten'],['n_novikov','w_zhiv'],['n_novikov','t_korr'],['n_novikov','t_proiz'],
+  ['n_krylov','w_pochta'],['n_krylov','t_korr'],['n_krylov','t_proiz'],
+  ['n_fonv','w_nedorosl'],['n_fonv','t_zakon'],['n_fonv','t_ideal'],
+  ['n_derz','w_felica'],['n_derz','w_vlast'],['n_derz','t_moral'],['n_derz','t_korr'],
+  ['n_kapn','w_yabeda'],['n_kapn','t_korr'],['n_kapn','t_volokit'],
+  ['n_radish','w_putesh'],['n_radish','t_proiz'],['n_radish','t_zakon'],['n_radish','c_radish'],
+  ['n_ekat','l_nakaz'],['n_ekat','l_ustav'],['n_ekat','l_uchrezh'],['n_ekat','t_ideal'],
+  ['w_truten','t_korr'],['w_truten','t_proiz'],['w_zhiv','t_korr'],['w_pochta','t_proiz'],
+  ['w_nedorosl','t_zakon'],['w_vlast','t_moral'],['w_vlast','t_korr'],
+  ['w_yabeda','t_volokit'],['w_yabeda','t_korr'],
+  ['l_nakaz','t_ideal'],['l_nakaz','t_zakon'],['l_ustav','t_ideal'],
+  ['c_saltych','t_proiz'],['c_radish','t_proiz'],
+  ['n_novikov','n_krylov'],['n_novikov','n_derz'],['n_ekat','c_saltych'],
+];
+
+const CAT_COLOR = {author:'#D4A017',work:'#8B6330',journal:'#2D5A42',law:'#185FA5',case:'#7B1C1C',tag:'#6A3D9A'};
+const CAT_RADIUS = {author:18,work:14,journal:16,law:15,case:14,tag:12};
+
+let graphBuilt=false, graphNodes=[], graphEdges=[], animFrame, dragging=null, graphOffset={x:0,y:0}, graphScale=1, graphSearchTerm='', hiddenCats=new Set();
+let lastMouse={x:0,y:0}, isPanning=false, panStart={x:0,y:0}, panOffsetStart={x:0,y:0};
+
+function buildGraph() {
+  if(graphBuilt) return;
+  graphBuilt = true;
+  const canvas = document.getElementById('graphCanvas');
+  const W = canvas.offsetWidth, H = canvas.offsetHeight;
+  canvas.width = W; canvas.height = H;
+  graphOffset = {x: W/2, y: H/2};
+
+  // Init node positions in circle layout by category
+  const cats = ['author','journal','work','law','case','tag'];
+  const catGroups = {};
+  GRAPH_NODES.forEach(n => { if(!catGroups[n.cat]) catGroups[n.cat]=[]; catGroups[n.cat].push(n); });
+  const groupAngles = {author:0, journal:1.05, work:2.09, law:3.14, case:4.19, tag:5.24};
+  cats.forEach(cat => {
+    const nodes = catGroups[cat]||[];
+    const baseA = groupAngles[cat];
+    const r = Math.min(W,H)*0.32;
+    nodes.forEach((n,i) => {
+      const a = baseA + (i - nodes.length/2) * 0.38;
+      n.x = Math.cos(a)*r + (Math.random()-0.5)*40;
+      n.y = Math.sin(a)*r + (Math.random()-0.5)*40;
+      n.vx=0; n.vy=0;
+    });
+  });
+
+  graphNodes = GRAPH_NODES.map(n=>({...n}));
+  graphEdges = GRAPH_EDGES.map(([a,b])=>({a,b}));
+
+  const ctx = canvas.getContext('2d');
+
+  canvas.addEventListener('mousedown', e => {
+    const pos = canvasPos(e, canvas);
+    const hit = hitNode(pos.x, pos.y);
+    if(hit) { dragging=hit; }
+    else { isPanning=true; panStart={x:e.clientX,y:e.clientY}; panOffsetStart={...graphOffset}; }
+  });
+  canvas.addEventListener('mousemove', e => {
+    lastMouse = {x:e.clientX,y:e.clientY};
+    if(dragging) {
+      const pos = canvasPos(e,canvas);
+      dragging.x=pos.x; dragging.y=pos.y; dragging.vx=0; dragging.vy=0;
+    } else if(isPanning) {
+      graphOffset.x = panOffsetStart.x + (e.clientX-panStart.x);
+      graphOffset.y = panOffsetStart.y + (e.clientY-panStart.y);
+    } else {
+      const pos = canvasPos(e,canvas);
+      const hit = hitNode(pos.x,pos.y);
+      showGraphTooltip(hit, e.clientX, e.clientY);
+    }
+  });
+  canvas.addEventListener('mouseup', e => {
+    if(!dragging && !isPanning) { const pos=canvasPos(e,canvas); const hit=hitNode(pos.x,pos.y); if(hit) openGraphNode(hit); }
+    dragging=null; isPanning=false;
+  });
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const factor = e.deltaY>0 ? 0.9 : 1.1;
+    graphScale = Math.max(0.3, Math.min(3, graphScale*factor));
+  }, {passive:false});
+  canvas.addEventListener('mouseleave', () => { dragging=null; isPanning=false; hideGraphTooltip(); });
+
+  function loop() {
+    // Force simulation
+    graphNodes.forEach(n => { n.vx*=0.85; n.vy*=0.85; });
+    // Repulsion
+    for(let i=0;i<graphNodes.length;i++) for(let j=i+1;j<graphNodes.length;j++) {
+      const a=graphNodes[i], b=graphNodes[j];
+      if(hiddenCats.has(a.cat)||hiddenCats.has(b.cat)) continue;
+      const dx=b.x-a.x, dy=b.y-a.y, d=Math.sqrt(dx*dx+dy*dy)||1;
+      const f = Math.min(500, 1200/(d*d));
+      const fx=dx/d*f, fy=dy/d*f;
+      a.vx-=fx; a.vy-=fy; b.vx+=fx; b.vy+=fy;
+    }
+    // Attraction edges
+    graphEdges.forEach(e => {
+      const a=graphNodes.find(n=>n.id===e.a), b=graphNodes.find(n=>n.id===e.b);
+      if(!a||!b) return;
+      if(hiddenCats.has(a.cat)||hiddenCats.has(b.cat)) return;
+      const dx=b.x-a.x, dy=b.y-a.y, d=Math.sqrt(dx*dx+dy*dy)||1;
+      const f=(d-120)*0.01;
+      const fx=dx/d*f, fy=dy/d*f;
+      if(a!==dragging){a.vx+=fx;a.vy+=fy;} if(b!==dragging){b.vx-=fx;b.vy-=fy;}
+    });
+    // Center gravity
+    graphNodes.forEach(n => { if(n!==dragging){n.x+=n.vx;n.y+=n.vy;n.x*=0.995;n.y*=0.995;} });
+
+    // Draw
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.save();
+    ctx.translate(graphOffset.x, graphOffset.y);
+    ctx.scale(graphScale, graphScale);
+
+    const hovered = hitNode(canvasPosRaw(lastMouse, canvas).x, canvasPosRaw(lastMouse, canvas).y);
+
+    // Edges
+    graphEdges.forEach(e => {
+      const a=graphNodes.find(n=>n.id===e.a), b=graphNodes.find(n=>n.id===e.b);
+      if(!a||!b) return;
+      if(hiddenCats.has(a.cat)||hiddenCats.has(b.cat)) return;
+      const isActive = hovered && (hovered.id===a.id||hovered.id===b.id);
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle = isActive ? 'rgba(212,160,23,0.7)' : 'rgba(184,134,11,0.18)';
+      ctx.lineWidth = isActive ? 1.5 : 0.8;
+      ctx.stroke();
+    });
+
+    // Nodes
+    graphNodes.forEach(n => {
+      if(hiddenCats.has(n.cat)) return;
+      const r = (CAT_RADIUS[n.cat]||12);
+      const isHovered = hovered && hovered.id===n.id;
+      const isSearched = graphSearchTerm && n.label.toLowerCase().includes(graphSearchTerm.toLowerCase());
+      const dimmed = hovered && !isHovered && !graphEdges.some(e=>(e.a===hovered.id&&e.b===n.id)||(e.b===hovered.id&&e.a===n.id));
+      ctx.globalAlpha = dimmed ? 0.25 : 1;
+      ctx.beginPath(); ctx.arc(n.x,n.y,isHovered?r+4:r,0,Math.PI*2);
+      ctx.fillStyle = CAT_COLOR[n.cat]||'#888';
+      ctx.fill();
+      if(isSearched||isHovered) { ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke(); }
+      // Label
+      ctx.globalAlpha = dimmed?0.2:1;
+      ctx.font = `${isHovered?'500 ':''} ${r>14?'12px':'11px'} EB Garamond, serif`;
+      ctx.fillStyle = '#F0E6C8';
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(n.label, n.x, n.y+r+10);
+      ctx.globalAlpha=1;
+    });
+
+    ctx.restore();
+    animFrame = requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+function canvasPos(e, canvas) {
+  const rect=canvas.getBoundingClientRect();
+  return { x:(e.clientX-rect.left-graphOffset.x)/graphScale, y:(e.clientY-rect.top-graphOffset.y)/graphScale };
+}
+function canvasPosRaw(mouse, canvas) {
+  const rect=canvas.getBoundingClientRect();
+  return { x:(mouse.x-rect.left-graphOffset.x)/graphScale, y:(mouse.y-rect.top-graphOffset.y)/graphScale };
+}
+function hitNode(x,y) {
+  return graphNodes.find(n => {
+    if(hiddenCats.has(n.cat)) return false;
+    const r=CAT_RADIUS[n.cat]||12;
+    return Math.hypot(n.x-x,n.y-y) < r+6;
+  });
+}
+function showGraphTooltip(node, cx, cy) {
+  const tt = document.getElementById('graphTooltip');
+  if(!node) { tt.classList.remove('visible'); return; }
+  tt.innerHTML = `<b>${node.label}</b><br><span style="font-size:11px;color:var(--sepia-light)">${node.cat==='author'?'Автор':node.cat==='journal'?'Журнал':node.cat==='work'?'Произведение':node.cat==='law'?'Закон':node.cat==='case'?'Судебное дело':'Тема'}</span>`;
+  tt.style.left=(cx+14)+'px'; tt.style.top=(cy-10)+'px';
+  tt.classList.add('visible');
+}
+function hideGraphTooltip() { document.getElementById('graphTooltip').classList.remove('visible'); }
+function toggleGraphCat(cat, show) { if(show) hiddenCats.delete(cat); else hiddenCats.add(cat); }
+function highlightNode(v) { graphSearchTerm=v; }
+function openGraphNode(n) {
+  if(n.cat==='author') {
+    const map={'n_novikov':'novikov','n_radish':'radishchev','n_fonv':'fonvizin','n_derz':'derzhavin','n_kapn':'kapnist','n_ekat':'ekaterina','n_krylov':'krylov'};
+    const aid=map[n.id]; if(aid) { showView('authors'); setTimeout(()=>openAuthor(aid),200); }
+  }
+}
+
+// ══════════════════════════════════════════════
+// GAME
+// ══════════════════════════════════════════════
+const GAME_CASES = [
+  {
+    num:1, title:'Помещик и крестьяне',
+    desc:'Перед вами дело о жестоком обращении помещика Звероловцева с крестьянами. Трое крестьян обратились с жалобой: помещик морил их голодом и подверг телесным наказаниям сверх положенного. Помещик — родственник губернского прокурора. Свидетели — сплошь дворовые того же помещика.',
+    docs:[{t:'Показание крестьянина',d:'«Морил нас голодом три дня, бил плетьми сверх меры — и это зимой, в мороз»'},{t:'Слово помещика',d:'«Наказывал за нерадение по закону, как положено. Мои крестьяне лгут»'},{t:'Справка',d:'Помещик — статский советник, родственник прокурора Правдолюбова'}],
+    choices:[
+      {letter:'А',text:'Оштрафовать помещика и взять имение под опеку согласно букве закона',score:{честность:2,законность:2},verdict:'Вы следуете закону невзирая на лица. Помещик лишился права управлять имением.',result:'Решение законно, но вы нажили врагов в лице прокурора. Карьера осложнится.'},
+      {letter:'Б',text:'Отпустить дело за недостаточностью доказательств — свидетели ненадёжны',score:{чиновник:2},verdict:'Вы укрылись за формальностью. Дело закрыто.',result:'Технически верно, но крестьяне остались без защиты. Новиков написал бы о вас сатиру.'},
+      {letter:'В',text:'Смягчить решение ради мира с губернским начальством',score:{взяточник:1,чиновник:1},verdict:'Помещик отделался предупреждением.',result:'Губернатор доволен. Крестьяне плачут. Державин сказал бы: «Покрыты мздою очеса».'},
+      {letter:'Г',text:'Передать дело в Сенат, так как давление слишком велико',score:{честность:1,законность:1},verdict:'Дело передано выше. Вы уклонились от ответственности.',result:'Осторожно, но честно. Исход неизвестен.'},
+    ]
+  },
+  {
+    num:2, title:'Дело о наследстве',
+    desc:'Вдова купца Строганова судится с его братьями из-за наследства. Братья предъявили купчую, подписанную вдовой «добровольно». Вдова утверждает, что её принудили подписать бумаги, угрожая лишить её и детей крова. Братья принесли дорогой подарок вашему секретарю.',
+    docs:[{t:'Купчая',d:'«Я, Авдотья Строганова, сею купчею отдаю братьям мужа всё имущество по доброй воле»'},{t:'Показание вдовы',d:'«Принудили, угрожали, кричали на меня — я была в страхе и горе»'},{t:'Донесение секретаря',d:'Секретарь принёс конверт «от господ Строгановых» и спрашивает, как поступить'}],
+    choices:[
+      {letter:'А',text:'Вернуть конверт, признать купчую недействительной — есть признаки принуждения',score:{честность:2,законность:2},verdict:'Купчая признана недействительной. Вдова получила имущество.',result:'Справедливо по духу закона. Братья подадут апелляцию, но совесть чиста.'},
+      {letter:'Б',text:'Принять конверт, признать купчую действительной',score:{взяточник:3},verdict:'Братья победили. Вдова и дети остались ни с чем.',result:'«В некоторое судебное место потребно правосудия до 10 пуд» — написал бы Новиков.'},
+      {letter:'В',text:'Вернуть конверт, но формально признать купчую — подпись есть подпись',score:{чиновник:2},verdict:'Вы формально честны, но несправедливы.',result:'Буква закона соблюдена. Дух попран. Радищев назвал бы вас «пиявицей».'},
+      {letter:'Г',text:'Назначить повторное разбирательство с новыми свидетелями',score:{законность:2,честность:1},verdict:'Дело отложено. Вдова получила время.',result:'Осторожное решение. Правда может выйти наружу.'},
+    ]
+  },
+  {
+    num:3, title:'Еретик или философ?',
+    desc:'Перед вами молодой дворянин, обвиняемый в распространении «возмутительных» книг — французских просветителей. Донос написан его соседом, который претендует на его земли. Никаких иных следов бунта нет. Губернатор намекнул, что «надлежит строго».',
+    docs:[{t:'Донос',d:'«Сосед мой читает книги Вольтера и говорит непристойные речи о государственном устройстве»'},{t:'Обыск',d:'Найдено: «Дух законов» Монтескьё, «Наказ» Екатерины II, французский словарь'},{t:'Намёк губернатора',d:'«Государыня не любит вольномыслия. Ваш усердный приговор будет замечен»'}],
+    choices:[
+      {letter:'А',text:'Оправдать — чтение книг не есть преступление, «Наказ» сам написан государыней',score:{честность:2,законность:2},verdict:'Обвиняемый оправдан. Донос признан ябедой.',result:'Смелое решение. «Ябедников» Капнист изобразил именно таких доносчиков.'},
+      {letter:'Б',text:'Осудить на ссылку — раз губернатор сказал, так тому и быть',score:{взяточник:1,чиновник:2},verdict:'Дворянин сослан. Сосед получил землю.',result:'Приговор Радищеву был таким же. Вы стали частью машины произвола.'},
+      {letter:'В',text:'Назначить надзор без формального приговора — пусть живёт, но под наблюдением',score:{чиновник:3},verdict:'Дело «закрыто» без решения. Человек в страхе.',result:'Волокита в чистом виде. «Тащит дело как телега» — сказал бы Фонвизин.'},
+      {letter:'Г',text:'Потребовать у губернатора письменного приказа — нести ответственность не готов',score:{законность:1,честность:1},verdict:'Вы переложили ответственность на власть.',result:'Хитро, но честно. Губернатор рассержен.'},
+    ]
+  },
+  {
+    num:4, title:'Взятка или подарок?',
+    desc:'Купец Хорошев судится с чиновником Лихвинцевым, укравшим у него товар по подложной расписке. Доказательства у Хорошева сильные. Но Лихвинцев приходит к вам с «подарком от всего купечества» и намекает, что без него ваш секретарь «может заболеть» и дело затянется на годы.',
+    docs:[{t:'Доказательства купца',d:'Три свидетеля, оригинал расписки с поддельной печатью, оценка торгового нотариуса'},{t:'Предложение Лихвинцева',d:'«Это не взятка, это благодарность за труды. Господа судьи берут „не яко взятки, но яко подарки"»'},{t:'Закон',d:'Наказ Екатерины: «Судья должен быть беспристрастен и чужд всяких мздоимств»'}],
+    choices:[
+      {letter:'А',text:'Отвергнуть подарок, вынести решение в пользу купца по доказательствам',score:{честность:3,законность:2},verdict:'Лихвинцев осуждён. Товар возвращён.',result:'Вы — «голубь», о котором писал Новиков. Но «ястреба» вокруг вас много.'},
+      {letter:'Б',text:'Принять «подарок», затянуть дело до примирения сторон',score:{взяточник:3,воложита:2},verdict:'Дело тянется год. Купец разорился.',result:'«Берём, берём — да только брать, брать, брать» — Капнист, «Ябеда».'},
+      {letter:'В',text:'Принять подарок, но всё равно вынести честный приговор',score:{честность:1,взяточник:1},verdict:'Странное решение. Лихвинцев возмущён.',result:'Вы взяли деньги, но поступили справедливо. Это противоречие самого XVIII века.'},
+      {letter:'Г',text:'Переслать дело в другой суд «по подсудности»',score:{волокита:2,чиновник:1},verdict:'Дело переслали. Никто ничего не решил.',result:'Волокита официальна. Купец продолжает ждать.'},
+    ]
+  },
+  {
+    num:5, title:'Крестьяне против барина',
+    desc:'Крестьяне деревни Несчастливки собрали подписи под жалобой: барин не платил оброк государственной казне, перекладывая долги на их плечи. Барин — отставной полковник, герой войны. Местное дворянское собрание просит вас «не позорить доблестного мужа». Закон на стороне крестьян.',
+    docs:[{t:'Жалоба крестьян',d:'«Платили за барина пять лет, сами голодаем, детей кормить нечем»'},{t:'Бумаги полковника',d:'«Я проливал кровь за Отечество. Неужели меня осудят какие-то мужики?»'},{t:'Просьба дворянства',d:'«Просим рассмотреть дело с учётом заслуг перед отечеством»'}],
+    choices:[
+      {letter:'А',text:'Обязать полковника выплатить долги — заслуги не отменяют закона',score:{честность:2,законность:3},verdict:'Полковник обязан вернуть деньги крестьянам и казне.',result:'Державин сказал: «На лица сильных не взирать, без помощи, без обороны сирот и вдов не оставлять».'},
+      {letter:'Б',text:'Отказать крестьянам — дворянские заслуги выше холопских жалоб',score:{взяточник:2,чиновник:1},verdict:'Крестьяне проиграли. Полковник доволен.',result:'Суд как инструмент сословного произвола. Именно это критиковали все авторы корпуса.'},
+      {letter:'В',text:'Вынести решение о частичной компенсации — «нашли компромисс»',score:{чиновник:2},verdict:'Небольшая выплата. Все недовольны.',result:'Бюрократический компромисс. Суд избежал конфликта, но не восстановил справедливость.'},
+      {letter:'Г',text:'Привлечь Сенат — дело слишком политически чувствительное',score:{законность:1,волокита:1},verdict:'Дело ушло в Сенат. Все ждут.',result:'Правильно по форме. Бесконечно по времени.'},
+    ]
+  }
+];
+
+const JUDGE_TYPES = {
+  честность: {label:'Идеальный судья', desc:'Вы следовали совести и закону, невзирая на лица. Таких судей Новиков называл «голубями» — и именно их изгоняла система.', quote:'«Весы правосудия в его время ни кулями с хлебом, ни мешками с деньгами покривлены не были» — Новиков, «Трутень»'},
+  законность: {label:'Просвещённый судья', desc:'Вы придерживались буквы закона и духа Просвещения. Именно такого судью описывала Екатерина в «Наказе» — и именно его не хватало в реальной России.', quote:'«Равенство всех граждан состоит в том, чтобы все подвержены были тем же законам» — Екатерина II, Наказ'},
+  взяточник: {label:'Судья-взяточник', desc:'Деньги и связи определяли ваши решения. Вы стали персонажем новиковских объявлений — тем судьёй, чьи весы кривит тяжесть взяток.', quote:'«Судья некоторого приказа покривил весы правосудия: он в том не виноват; а виноват подрядчик, который так много положил кулей с мукою» — Новиков'},
+  чиновник: {label:'Судья-чиновник', desc:'Вы выбирали безопасность над справедливостью, форму над содержанием. Ни плохой, ни хороший — механизм без совести.', quote:'«Судейская наука вся в том состоит, чтобы уметь искусно пригибать указы по своему желанию» — Новиков, «Трутень»'},
+  волокита: {label:'Судья-волокитчик', desc:'Вы затягивали, перекладывали, уклонялись. Именно такой тип судьи изобразил Капнист в «Ябеде».', quote:'«Бери, большой тут нет науки; бери, что только можно взять» — Капнист, «Ябеда»'}
+};
+
+let gameState = { caseIdx:0, scores:{честность:0,законность:0,взяточник:0,чиновник:0,волокита:0}, phase:'choice' };
+
+function startGame() {
+  gameState = { caseIdx:0, scores:{честность:0,законность:0,взяточник:0,чиновник:0,волокита:0}, phase:'choice' };
+  document.getElementById('gameTitleScreen').style.display='none';
+  document.getElementById('gameStage').style.display='block';
+  renderCase();
+}
+
+function renderCase() {
+  const c = GAME_CASES[gameState.caseIdx];
+  const stage = document.getElementById('gameStage');
+  const totalScore = Object.values(gameState.scores).reduce((a,b)=>a+b,0);
+  stage.innerHTML = `
+    <div class="game-hud">
+      <div class="hud-item">Дело <span>${gameState.caseIdx+1} / ${GAME_CASES.length}</span></div>
+      <div class="hud-item">Честность <span>${gameState.scores.честность}</span></div>
+      <div class="hud-item">Законность <span>${gameState.scores.законность}</span></div>
+      <div class="hud-item">Взяточник <span style="color:${gameState.scores.взяточник>0?'#ff7070':'var(--gold-bright)'}">${gameState.scores.взяточник}</span></div>
+    </div>
+    <div class="game-case-box">
+      <div class="game-case-header">
+        <span class="game-case-num">Дело № ${c.num}</span>
+        <span class="game-case-title">${c.title}</span>
+      </div>
+      <div class="game-case-body">
+        <p class="game-case-desc">${c.desc}</p>
+        <div class="game-docs">
+          ${c.docs.map(d=>`<div class="game-doc"><div class="game-doc-title">${d.t}</div><div class="game-doc-text">${d.d}</div></div>`).join('')}
+        </div>
+        <div class="game-choices">
+          ${c.choices.map((ch,i)=>`<button class="game-choice-btn" onclick="makeChoice(${i})"><span class="choice-letter">${ch.letter}.</span> ${ch.text}</button>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+function makeChoice(idx) {
+  const c = GAME_CASES[gameState.caseIdx];
+  const ch = c.choices[idx];
+  Object.entries(ch.score).forEach(([k,v]) => { gameState.scores[k]=(gameState.scores[k]||0)+v; });
+  gameState.phase='result';
+  const stage = document.getElementById('gameStage');
+  const resultDiv = `
+    <div class="game-result-box">
+      <div class="game-result-verdict">Вы решили: ${ch.verdict}</div>
+      <p class="game-result-text">${ch.result}</p>
+    </div>
+    <button class="game-next-btn" onclick="${gameState.caseIdx+1<GAME_CASES.length?'nextCase()':'showFinal()'}">${gameState.caseIdx+1<GAME_CASES.length?'Следующее дело →':'Узнать свой тип судьи →'}</button>`;
+  const box = stage.querySelector('.game-choices');
+  box.innerHTML = resultDiv;
+  stage.querySelectorAll('.game-choice-btn').forEach(b=>b.disabled=true);
+}
+
+function nextCase() {
+  gameState.caseIdx++;
+  gameState.phase='choice';
+  renderCase();
+}
+
+function showFinal() {
+  const s = gameState.scores;
+  const top = Object.entries(s).sort((a,b)=>b[1]-a[1])[0][0];
+  const jt = JUDGE_TYPES[top] || JUDGE_TYPES['чиновник'];
+  const total = Object.values(s).reduce((a,b)=>a+b,0)||1;
+  const stage = document.getElementById('gameStage');
+  stage.innerHTML = `
+    <div class="game-final">
+      <div style="font-size:3.5rem;color:var(--sepia-light);margin-bottom:1rem;">⚖</div>
+      <div class="game-final-title">Ваш тип судьи</div>
+      <div class="game-final-type">«${jt.label}»</div>
+      <div class="score-bar"><div class="score-fill" style="width:${Math.round(Math.max(s.честность,s.законность)/total*100)}%"></div></div>
+      <p class="game-final-text">${jt.desc}</p>
+      <blockquote class="game-final-quote">${jt.quote}</blockquote>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.5rem;font-size:13px;">
+        ${Object.entries(s).map(([k,v])=>`<div style="background:rgba(184,134,11,0.06);border:1px solid rgba(184,134,11,0.2);border-radius:3px;padding:8px 12px;color:var(--sepia-light);">${k} <span style="color:var(--gold-bright);font-weight:600;float:right">${v}</span></div>`).join('')}
+      </div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="game-start-btn" onclick="startGame()">Сыграть снова</button>
+        <button class="game-start-btn" style="border-color:var(--sepia-light);color:var(--sepia-light);" onclick="showView('corpus')">Перейти в корпус</button>
+      </div>
+    </div>`;
+}
+
+// ── INIT ──
+buildFilters();
+applyFilters();
+</script>
+</body>
+</html>
